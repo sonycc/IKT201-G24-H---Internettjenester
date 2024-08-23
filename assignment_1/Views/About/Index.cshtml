@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "About Page";
+}
+<!DOCTYPE html>
+
+
+
+<body>
+
+@*
+Use the following HTML tags in some way:
+div, p, h2, h3, em, strong
+*@
+
+<div class="text-center">
+    <h1 class="display-4">About <em>THE</em> <strong>me</strong></h1>
+</div>
+
+<br><br>
+
+@* have a layout defined using the front-end framework 'bootstrap' with at least 2 columns *@
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm">
+            <h2>Firstly</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam non risus urna. Donec dapibus ante et dapibus gravida. Aliquam faucibus risus in lacus pharetra pharetra. Ut sodales massa magna, vel porttitor orci efficitur quis. Nam aliquet consequat urna, at pretium dui dictum eu. Quisque vel quam ligula. Etiam vel enim feugiat, rhoncus mauris quis, laoreet dui.</p>
+            <p>Maecenas maximus luctus tincidunt. Fusce sodales mollis tellus non ultrices. Aliquam nunc ipsum, efficitur ac fringilla et, pulvinar in enim. Ut non neque urna. Nullam a ultrices ante. Curabitur sem ante, luctus quis nisi pellentesque, auctor finibus arcu. Pellentesque vulputate dignissim eros vel porta. Quisque mi elit, bibendum vel diam id, auctor semper lectus.</p>
+        </div>
+        <div class="col-sm">
+            <h3>Secondly</h3>
+            <p>Mauris dignissim dolor non tortor mollis lacinia. Donec convallis nisi sed lectus feugiat, dapibus tristique nibh fringilla. Nullam volutpat facilisis tellus quis pharetra. Mauris pulvinar pulvinar elit. Fusce non ante sit amet ligula dapibus dictum quis at arcu. Integer tincidunt ac ligula ut pellentesque. Nulla facilisi. Aenean sapien neque, mollis sit amet dignissim vitae, viverra id ante. Morbi id ligula in tortor venenatis fermentum. Integer dictum ipsum nec mauris bibendum laoreet. Maecenas in leo ac odio egestas dapibus. Phasellus aliquet massa mauris, at volutpat sapien mollis ut. Nulla facilisi.</p>
+            <p>Aliquam ut dapibus leo. Morbi quis nisi nec dolor egestas lobortis eu eget dui. Phasellus malesuada augue felis, quis vehicula massa posuere in. Quisque nec ultricies purus. Vivamus efficitur sit amet nisi a maximus. Etiam consectetur augue ante, et consectetur eros accumsan nec. Integer ultrices dolor eu dignissim blandit. Ut a efficitur ex, eget aliquam velit. Morbi tincidunt quam non metus pharetra, vitae convallis magna molestie. Quisque blandit mauris dui, ut varius tellus pharetra ac. Nulla bibendum neque ut dui facilisis ullamcorper. Ut a dapibus ipsum. In et congue ante, eget fermentum ligula.</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+@* have a HTML table styled using Bootstrap CSS classes *@
+<div id="BestTable">
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">Lorem Ipsum Dolor</th>
+            <th scope="col">Sit Amet Consectetur</th>
+            <th scope="col">Adipiscing Elit Sed</th>
+        </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Vestibulum Ante Ipsum</th>
+                <td>Primis In Faucibus</td>
+                <td>Orci Luctus Ultrices</td>
+            </tr>
+            <tr>
+                <th scope="row">Nullam Quis Nibh</th>
+                <td>Enim Integer Sed</td>
+                <td>Libero Nunc Vel</td>
+            </tr>
+            <tr>
+                <th scope="row">Faucibus Orci Luctus</th>
+                <td>Et Ultrices Posuere</td>
+                <td>Cubilia Curae Duis</td>
+            </tr>
+            <tr>
+                <th scope="row">In Fringilla Nibh</th>
+                <td>Aliquet Purus Ut</td>
+                <td>Ultrices Interdum Quam</td>
+            </tr>
+            <tr>
+                <th scope="row">Mauris Mattis Nunc</th>
+                <td>Vel Neque Eleifend</td>
+                <td>Aliquam Gravida Leo</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+@* have an HTML ordered list with items *@
+<div class="Ordered">
+    <ol>
+        <li>first</li>
+        <li>Second</li>
+        <li>Penultimate</li>
+        <li>Last?</li>
+    </ol>
+</div>
+
+@* have an HTML unordered list with items *@
+<div class="Un-ordered">
+    <ul>
+        <li>Shoe</li>
+        <li>Head</li>
+        <li>Sholders</li>
+        <li>Toes</li>
+    </ul>
+</div>
+
+
+
+
+@* 
+have a Bootstrap styled search box with a submit button that posts an HTML form.
+This search box must be inside a form.
+(doesn’t do anything yet, we’ll get to that later)
+*@
+<form>
+    <div class="form-group">
+        <label for="searchBox">Search:</label>
+        <input type="text" class="form-control" id="searchBox" placeholder="Search here...">
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@* 
+have a Bootstrap styled search box with a submit button that posts an HTML form.
+This search box must be inside a form.
+(doesn’t do anything yet, we’ll get to that later)
+*@
+
+
+have picture of yourself (e.g. student photo) or a hobby of yours
+<img src="https://media.istockphoto.com/id/1438694288/vector/lumberjack-outdoor-character-lumberjack-smashing-wood-with-big-axe-vector-people.jpg?s=2048x2048&w=is&k=20&c=xccj8_8yEnn1eF_7m0nKW7HEVkTRgVSuSZBtnnC84H4=" alt="">
+
+
+
+</body>

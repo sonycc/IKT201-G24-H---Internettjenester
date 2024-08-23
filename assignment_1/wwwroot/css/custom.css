@@ -1,0 +1,60 @@
+use an external CSS style sheet in wwwroot/css/custom.css with a minimum of:
+A custom style tied to an id
+A custom style tied to a class
+Note: You must add a reference to the new CSS file in Views/Shared/_Layout.cshtml , under the existing references.
+use the custom styles in your page
+
+
+/* Bold text is Bolder */
+b {
+  font-weight: bolder;
+}
+
+body {
+  /* Plain text is red */
+  color: red;
+  
+  /* Background is blue */
+  background-color: blue;
+}
+
+
+/* All headers use Comic Sans */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+/* Class 'Un-ordered' have stars before li elements */
+.Un-ordered li {
+  list-style-type: none;
+  position: relative;
+  padding-left: 20px;
+}
+
+.Un-ordered li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  color: gold;
+}
+
+/* ID 'BestTable' have all tables with black lines dividing all columns and rows */
+#BestTable table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#BestTable table, #BestTable th, #BestTable td {
+  border: 1px solid black;
+}
+
+#BestTable th, #BestTable td {
+  padding: 8px;
+  text-align: left;
+}
+
+/* All images have a max width of 80% */
+img {
+  max-width: 80%;
+  height: auto;
+}
