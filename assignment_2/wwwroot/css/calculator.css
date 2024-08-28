@@ -1,0 +1,50 @@
+﻿
+
+
+/* Apply borders to all div elements within the .container */
+.container > .row > .col-sm {
+    border: 1px solid black;
+    box-sizing: border-box;
+}
+
+
+/* https://chatgpt.com/share/0f8be924-1aca-4cda-82f1-18b5deaee45f */
+/* Retro Button Style */
+.button {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #FF6347; /* Tomato color */
+    color: white;
+    border: 2px solid #8B0000; /* Dark red border */
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.button:hover {
+    background-color: #FF4500; /* Darker Tomato color */
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.button:active {
+    background-color: #CD5C5C; /* Light coral color */
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Retro Display Style */
+#display {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #000000; /* Black background */
+    color: #32CD32; /* Lime green text */
+    border: 2px solid #32CD32; /* Lime green border */
+    border-radius: 8px;
+    padding: 15px;
+    width: 300px;
+    height: 60px;
+    font-size: 32px;
+    text-align: right;
+    box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.8);
+}
