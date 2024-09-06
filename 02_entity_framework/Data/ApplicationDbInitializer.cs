@@ -23,7 +23,7 @@ namespace Example.Data
             
             db.Authors.AddRange(authors);
 
-            // Finally save the added relationships
+            // Finally save the added entities
             db.SaveChanges();
         }
     }
