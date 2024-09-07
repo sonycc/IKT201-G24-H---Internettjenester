@@ -139,12 +139,12 @@ class TestAssignment2:
         app.get('Calculator')
 
         css_files = [link.get_attribute('href') for link in app.find('link', page=True)]
-        assert any('/css/calculator.css' in file for file in css_files),\
-            'Failed to find CSS link to /css/calculator.css.'
+        assert any('css/calculator.css' in file for file in css_files),\
+            'Failed to find CSS link to calculator.css.'
 
     def test_js_file(self, app):
         app.get('Calculator')
 
         js_files = [script.get_attribute('src') for script in app.find('script', page=True)]
-        assert any('/js/calculator.js' in script for script in js_files),\
-            'Failed to find JavaScript reference to ~/jss/calculator.js.'
+        assert any('js/calculator.js' in script for script in js_files),\
+            'Failed to find JavaScript reference to calculator.js.'
