@@ -1,31 +1,12 @@
-﻿Display: display
+﻿
+document.addEventListener('DOMContentLoaded', function() {
+    var alertButton = document.getElementById('alertButton');
+    alertButton.addEventListener('click', function() {
+        alert('Button clicked!');
+    });
+});
 
 
-function number(number) {
-    let displayContent = document.getElementById('display').innerHTML;
 
-    // Clear the content of the <p> element
-    document.getElementById('display').innerHTML = displayContent + number;
-}
 
-function operation(operator) {
-    
-}
-
-function clear(){
-    
-}
-
-function reset(){
-    
-}
-
-'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'
-+ button: 'plus'
-- button: 'minus'
-* button: 'multiply'
-/ button: 'divide'
-    = button: 'equals'
-C button: 'reset'
-CE button: 'clear'
-
+// This is the Calculator.js file

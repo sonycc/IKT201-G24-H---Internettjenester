@@ -2,7 +2,7 @@
 
 namespace assignment_2.Controllers;
 
-public class CalculatorController : Controller
+public class Calculator : Controller
 {
     // GET
     public IActionResult Index()

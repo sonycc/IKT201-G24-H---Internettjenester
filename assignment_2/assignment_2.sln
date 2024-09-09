@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "assignment_2", "assignment_2.csproj", "{FA21C634-0CA2-4EA0-A3EA-D52DD1AA0DD2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "assignment_2", "assignment_2.csproj", "{AFDEAFA1-5D88-4E85-BDFA-5D6C25270614}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -8,9 +8,9 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{FA21C634-0CA2-4EA0-A3EA-D52DD1AA0DD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FA21C634-0CA2-4EA0-A3EA-D52DD1AA0DD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FA21C634-0CA2-4EA0-A3EA-D52DD1AA0DD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FA21C634-0CA2-4EA0-A3EA-D52DD1AA0DD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFDEAFA1-5D88-4E85-BDFA-5D6C25270614}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFDEAFA1-5D88-4E85-BDFA-5D6C25270614}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFDEAFA1-5D88-4E85-BDFA-5D6C25270614}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFDEAFA1-5D88-4E85-BDFA-5D6C25270614}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
