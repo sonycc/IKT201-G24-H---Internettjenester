@@ -1,0 +1,29 @@
+﻿@model assignment_3.Models.GuestbookEntryModel
+
+<h1>Add a New Entry</h1>
+
+<form asp-action="Add" method="post">
+    <div>
+        <label for="Name">Name</label>
+        <input id="Name" name="Name" asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label for="Title">Title</label>
+        <input id="Title" name="Title" asp-for="Title" minlength="5" maxlength="50" />
+        <span asp-validation-for="Title"></span>
+    </div>
+
+    <div>
+        <label for="Message">Message</label>
+        <textarea id="Message" name="Message" asp-for="Message" minlength="20" maxlength="200"></textarea>
+        <span asp-validation-for="Message"></span>
+    </div>
+
+    <button id="Submit" type="submit">Submit</button>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,25 @@
+﻿@model IEnumerable<assignment_3.Models.GuestbookEntryModel>
+
+<h1>Guestbook Entries</h1>
+
+<a href="/Guestbook/Add">Add a new entry</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Message</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var entry in Model)
+    {
+        <tr>
+            <td>@entry.Name</td>
+            <td>@entry.Title</td>
+            <td>@entry.Message</td>
+        </tr>
+    }
+    </tbody>
+</table>
