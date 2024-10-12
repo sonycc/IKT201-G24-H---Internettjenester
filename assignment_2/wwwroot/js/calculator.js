@@ -1,134 +1,126 @@
-﻿
-const display = document.getElementById("display");
+﻿// Get the display element
+let display = document.getElementById('display');
 
-var sum = "";
-var currentOperator = "";
+// Initialize variables
+let currentValue = '';
+let previousValue = '';
+let operator = null;
 
-// Adds an event listener to the test button. 
-// If button no scream, program no work
-document.addEventListener('DOMContentLoaded', function() {
-    const alertButton = document.getElementById('alertButton');
-    alertButton.addEventListener('click', function() {
-        alert('Button clicked!');
-    });
-});
+// Function to update the display
+function updateDisplay(value) {
+    display.innerText = value;
+}
 
-// Add event listeners to all elements with the class "operator"
-document.addEventListener('DOMContentLoaded', () => {
-    const operators = document.querySelectorAll('.operator');
-    operators.forEach(operator => {
-        operator.addEventListener('click', handleOperatorClick);
-    });
-});
+// Function for Number buttons
+function inputNumber(num) {
+    currentValue += num;
+    updateDisplay(currentValue);
+}
+
+// Operator functions
+function setOperator(op) {
+    // Handle cases where the user presses multiple operators in a row (like "5++" or "5+-")
+    if (currentValue === '' && previousValue !== '') {
+        // Replace previous operator with the new one, e.g. "5++" becomes "5+"
+        operator = op;
+        return;
+    }
+
+    // Handle case of "5+-" -> replace it with "5-"
+    if (currentValue === '' && previousValue === '') return; // Prevent setting operator at start
+
+    if (previousValue !== '') {
+        calculate();
+    }
+
+    operator = op;
+    previousValue = currentValue;
+    currentValue = '';
+}
 
 
-// Function to handle the click event
-function handleOperatorClick(event) {
-    console.log('Operator element clicked:', event.target);
-    
-    switch (event.target.id) {
-        case "zero":
-            display.innerHTML += "0";
-            break;
-            
-        case "one":
-            display.innerHTML += "1"
-            break;
-            
-        case "two":
-            display.innerHTML += "2"
-            break;
-        
-        case "three":
-            display.innerHTML += "3"
-            break;
-        
-        case "four":
-            display.innerHTML += "4"
-            break;
-            
-        case "five":
-            display.innerHTML += "5"
-            break;
-            
-        case "six":
-            display.innerHTML += "6"
-            break;
-            
-        case "seven":
-            display.innerHTML += "7"
-            break;
-            
-        case "eight":
-            display.innerHTML += "8"
-            break;
-            
-        case "nine":
-            display.innerHTML += "9"
-            break;
-                                    
-        case "plus":
-            calculate();
-            currentOperator = "+";
-            break;
-            
-        case "minus":
-            calculate();
-            currentOperator = "-";
-            break;
-        
-        case "divide":
-            calculate();
-            currentOperator = "/";
-            break;
-        
-        case "multiply":
-            calculate();
-            currentOperator = "*";
-            break;
+function calculate() {
+    if (previousValue === ''
+        || currentValue === ''
+        || operator === null) {
+        return;
+    }
 
-        case "equals":
-            calculate();
-            currentOperator = "=";
-            display.innerHTML = sum;
-            break;
+    let result;
+    let prev = parseFloat(previousValue);
+    let curr = parseFloat(currentValue);
 
-        case "clear":
-            clear();
-            currentOperator = "=";
+    switch (operator) {
+        case '+':
+            result = prev + curr;
             break;
+        case '-':
+            result = prev - curr;
+            break;
+        case '*':
+            result = prev * curr;
+            break;
+        case '/':
+            result = prev / curr;
+            break;
+        case '%':
+            result = prev % curr;
+            break;
+    }
 
-        case "reset":
-            reset();
-            currentOperator = "=";
-            display.innerHTML = sum;
-            break;
+    currentValue = result.toString();
+    operator = null;
+    previousValue = '';
+    updateDisplay(currentValue);
+}
+
+function btn_precentage() {
+    setOperator('%');
+}
+
+function btn_clear() {
+    currentValue = '';
+    updateDisplay('0');
+}
+
+function btn_reset() {
+    currentValue = '';
+    previousValue = '';
+    operator = null;
+    updateDisplay('0');
+}
+
+// Number buttons
+function btn_zero() { inputNumber('0'); }
+function btn_one() { inputNumber('1'); }
+function btn_two() { inputNumber('2'); }
+function btn_three() { inputNumber('3'); }
+function btn_four() { inputNumber('4'); }
+function btn_five() { inputNumber('5'); }
+function btn_six() { inputNumber('6'); }
+function btn_seven() { inputNumber('7'); }
+function btn_eight() { inputNumber('8'); }
+function btn_nine() { inputNumber('9'); }
+
+// Operator buttons
+function btn_plus() { setOperator('+'); }
+function btn_multiply() { setOperator('*'); }
+function btn_divide() { setOperator('/'); }
+function btn_minus() { setOperator('-'); }
+
+function btn_equals() { calculate(); }
+
+// Special buttons
+function btn_revert() {
+    if (currentValue !== '') {
+        currentValue = (parseFloat(currentValue) * -1).toString();
+        updateDisplay(currentValue);
     }
 }
 
-
-function calculate(){
-    try {
-        if (currentOperator === "="){
-            return
-        }
-        let result = eval(sum.toString() + currentOperator +  display.innerHTML.toString());
-        display.innerHTML = "";
-        sum = result;
-
-    } catch (e) {
-        console.log(e);
+function btn_decimal() {
+    if (!currentValue.includes('.')) {
+        currentValue += '.';
+        updateDisplay(currentValue);
     }
 }
-
-function clear(){
-    sum = ""
-    display.innerHTML = sum;
-}
-
-function reset(){
-    display.innerHTML = sum;
-}
-
-
-// This is the Calculator.js file
