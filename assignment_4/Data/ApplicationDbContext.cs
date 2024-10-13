@@ -13,5 +13,5 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
     }
 
-    //TODO: Insert blog db afterward
+    public DbSet<BlogPost> BlogPosts { get; set; }
 }

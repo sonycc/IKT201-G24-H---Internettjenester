@@ -1,0 +1,18 @@
+﻿
+@model assignment_4.Models.BlogPost
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<div class="post">
+    <p class="Nickname">@Model.User.Nickname</p>
+    <h2 class="Title">@Model.Title</h2>
+    <p class="Summary">@Model.Summary</p>
+    <div class="Content">@Model.Content</div>
+    <p class="Time">@Model.Timestamp.ToString("dd.MM.yyyy")</p>
+
+    <!-- Check if the current user is the owner of the post -->
+    @if (UserManager.GetUserId(User) == Model.UserId)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    }
+</div>

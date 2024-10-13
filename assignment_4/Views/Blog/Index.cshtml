@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Them Blogs yo";
+}
+
+@model IEnumerable<assignment_4.Models.BlogPost>
+
+<h2>Blog Posts</h2>
+
+@foreach (var post in Model)
+{
+<partial name="_PostPartial" model="post" />
+}
