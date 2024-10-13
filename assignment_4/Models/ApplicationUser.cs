@@ -8,7 +8,7 @@ using System.ComponentModel.DataAnnotations;
 public class ApplicationUser : IdentityUser
 {
     [Required]
-    [StringLength(100)]
+    [StringLength(20, MinimumLength = 5)]
     public string Nickname { get; set; }
     
 }
