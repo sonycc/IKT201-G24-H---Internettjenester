@@ -40,18 +40,16 @@ public class BlogController : Controller
 
     // POST: Blog/Add
     [HttpPost]
-    [Authorize]  //Restricts access to authorized users only
+    //[Authorize]  //Restricts access to authorized users only
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Add(BlogPost model)
     {
-
-        
         if (ModelState.IsValid)
         {
-            var user = await _userManager.GetUserAsync(User); // Get the logged-in user
+            var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Unauthorized();
+                return Unauthorized(); //401
             }
 
             // Set the UserId and Timestamp after validation
@@ -72,9 +70,17 @@ public class BlogController : Controller
 
     public async Task<IActionResult> Edit(int id)
     {
+        var user = await _userManager.GetUserAsync(User);
         var post = await _context.BlogPosts.FindAsync(id);
 
-        if (post == null || post.UserId != _userManager.GetUserId(User))
+        //check if post exist
+        if (post == null)
+        {
+            return Unauthorized();  //404 not found
+        }
+        
+        // Check if user owns the post
+        if (post.UserId != user.Id)
         {
             return Unauthorized(); //401 Unauthorized
         }
@@ -97,7 +103,7 @@ public class BlogController : Controller
         var post = await _context.BlogPosts.FindAsync(id);
 
         //check if post exist
-        if (post == null || post.UserId != _userManager.GetUserId(User))
+        if (post == null)
         {
             return Unauthorized();  //404 not found
         }

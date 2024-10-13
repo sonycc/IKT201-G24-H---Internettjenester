@@ -18,10 +18,9 @@ public class BlogPost
     public DateTime Timestamp { get; set; }
 
     //User id of the person who wrote the post
-    public string UserId { get; set; }
+    public string? UserId { get; set; }
 
     //Navigation property to the user who created the post
-    //TODO: make private?
-    public ApplicationUser User { get; set; }
+    public ApplicationUser? User { get; set; }
     
 }
