@@ -3019,19 +3019,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\arnda\\.nuget\\packages\\": {}
+    "C:\\Users\\oscar\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\arnda\\ikt201g24h\\scrumfin\\scrumfin\\scrumfin.csproj",
+      "projectUniqueName": "C:\\Users\\oscar\\5_semester\\ikt201_prosjekt\\scrumfin\\scrumfin.csproj",
       "projectName": "scrumfin",
-      "projectPath": "C:\\Users\\arnda\\ikt201g24h\\scrumfin\\scrumfin\\scrumfin.csproj",
-      "packagesPath": "C:\\Users\\arnda\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\arnda\\ikt201g24h\\scrumfin\\scrumfin\\obj\\",
+      "projectPath": "C:\\Users\\oscar\\5_semester\\ikt201_prosjekt\\scrumfin\\scrumfin.csproj",
+      "packagesPath": "C:\\Users\\oscar\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\oscar\\5_semester\\ikt201_prosjekt\\scrumfin\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\arnda\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\oscar\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -3049,11 +3049,6 @@
         "warnAsError": [
           "NU1605"
         ]
-      },
-      "restoreAuditProperties": {
-        "enableAudit": "true",
-        "auditLevel": "low",
-        "auditMode": "direct"
       }
     },
     "frameworks": {
@@ -3100,7 +3095,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.402/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
