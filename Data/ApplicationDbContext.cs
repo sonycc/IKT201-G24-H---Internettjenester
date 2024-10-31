@@ -10,6 +10,7 @@ public class ApplicationDbContext : IdentityDbContext
     {
     }
     public DbSet<Models.Saving> Savings { get; set; }
+    public DbSet<Models.Economy> Economies { get; set; }
     
     
 }

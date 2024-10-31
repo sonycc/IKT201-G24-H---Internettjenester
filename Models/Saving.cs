@@ -11,4 +11,7 @@ public class Saving
     public string Expense { get; set; }
     
     public int CostOfExpense { get; set; }
+    
+    
+    public string UserNickname { get; set; }
 }

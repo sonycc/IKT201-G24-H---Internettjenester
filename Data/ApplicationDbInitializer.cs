@@ -14,6 +14,11 @@ public class ApplicationDbInitializer
         var saving3 = new Saving { Id = 3, Expense = "Utilities", CostOfExpense = 100 };
         db.Savings.AddRange(saving1, saving2, saving3);
         
+        var economy1 = new Economy { Id = 1, FixedExpense = "Rent", FixedExpenseCost = 1000 };
+        var economy2 = new Economy { Id = 2, FixedExpense = "Car payment", FixedExpenseCost = 250 };
+        var economy3 = new Economy { Id = 3, FixedExpense = "Utilities", FixedExpenseCost = 100 };
+        db.Economies.AddRange(economy1, economy2, economy3);
+        
         db.SaveChanges();
     }
 }
