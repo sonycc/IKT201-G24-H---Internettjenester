@@ -24,7 +24,7 @@ public class OkonomiController : Controller
         var user = await _um.Users
             .Include(u => u.Economies)
             .Include(u => u.Savings)
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
         if (user == null)
         {
             return NotFound("User not found.");
