@@ -12,6 +12,7 @@ public class Saving
     
     public int CostOfExpense { get; set; }
     
-    
-    public string UserNickname { get; set; }
+    public string userId { get; set; }
+    public ScrumfinUser user { get; set; }
+
 }

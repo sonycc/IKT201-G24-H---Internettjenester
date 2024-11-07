@@ -1,8 +1,11 @@
-﻿
+﻿@model ScrumfinUser
 
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
 
-<h2>title</h2>
+<h2>User Profile</h2>
+<p>Nickname: @Model.Nickname</p>
+<p>Income: @Model.Income</p>
+<p>Net Income (after expenses): @Model.NetIncome</p>

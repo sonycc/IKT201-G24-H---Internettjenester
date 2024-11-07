@@ -12,9 +12,8 @@ public class Economy
     
     public int FixedExpenseCost { get; set; }
     
-    //FK til savings
-    public ICollection<Saving> Savings { get; set; } 
+    public string userId { get; set; }
+    public ScrumfinUser user { get; set; }
     
-    //Fra User
-    public string UserIncome { get; set; }
+    
 }
