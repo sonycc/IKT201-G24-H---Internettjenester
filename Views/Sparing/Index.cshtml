@@ -1,9 +1,16 @@
-﻿@model List<Saving>
+﻿@model ScrumfinUser
 
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
+
+<h2>User Profile</h2>
+<p>Nickname: @Model.Nickname</p>
+<p>Income: @Model.Income</p>
+<p>Net Income (after fixed expenses): @Model.NetIncome</p>
+<p>Savings (after non-fixed expenses): @Model.SavedIncome</p>
+
 
 <div class="container mt-4">
     <h2 class="text-center">Sparing Side</h2>
@@ -15,7 +22,7 @@
                     Savings Overview
                 </div>
                 <ul class="list-group list-group-flush">
-                    @foreach (var saving in Model)
+                    @foreach (var saving in Model.Savings)
                     {
                     <li class="list-group-item">
                         <div class="d-flex justify-content-between">

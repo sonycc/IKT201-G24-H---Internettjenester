@@ -1,6 +1,9 @@
-﻿using scrumfin.Data;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using scrumfin.Data;
 using scrumfin.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace scrumfin.Controllers;
 
@@ -8,23 +11,30 @@ public class SparingController : Controller
 {
     private readonly ILogger<SparingController> _logger;
     private readonly ApplicationDbContext _db;
+    private readonly UserManager<ScrumfinUser> _um;
     
-    public SparingController(ILogger<SparingController> logger, ApplicationDbContext db)
+    public SparingController(ILogger<SparingController> logger, ApplicationDbContext db, UserManager<ScrumfinUser> um)
     {
         _logger = logger;
         _db = db;
+        _um = um;
     }
     // GET
-    public IActionResult Index(Saving saving)
+    
+    [Authorize]
+    public async Task<IActionResult> Index()
     {
-        if (ModelState.IsValid)
+        var user = await _um.Users
+            .Include(u => u.Economies)
+            .Include(u => u.Savings)
+            .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
+        if (user == null)
         {
-            _db.Savings.Add(saving);
-            _db.SaveChanges();
+            return NotFound("User not found.");
         }
         
-        var savings = _db.Savings.ToList();
+        var savedIncome = user.SavedIncome;
         
-        return View(savings);
+        return View(user);
     }
 }

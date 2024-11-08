@@ -1,8 +1,65 @@
 ﻿
-
 @{
-    ViewBag.Title = "title";
-    Layout = "_Layout";
+    ViewData["Title"] = "Scrumfin";
 }
+<link rel="stylesheet" href="css/Kontooversikt.css">
 
-<h2>title</h2>
+<div class="text-lg-start">
+    <h1 class="display-4">Økonomi</h1>
+</div>
+    <!-- Kontooversikt Section -->
+    <div class="section kontooversikt">
+        <h2>Kontooversikt - penger inn og ut</h2>
+        
+        
+        <div class="button-container">
+            <button class="add-button">Legg til penger inn</button>
+            <button class="add-button">Legg til penger ut</button>
+        </div>
+
+       
+        <div class="transaction-table-grid">
+            <!-- Headers -->
+            <div class="table-header">Dato</div>
+            <div class="table-header">Type</div>
+            <div class="table-header">Beløp</div>
+            <div class="table-header">Handling</div>
+
+            <!-- Example Data Rows -->
+            <div class="table-cell">2024-11-07</div>
+            <div class="table-cell">Penger inn</div>
+            <div class="table-cell">1000,00</div>
+            <div class="table-cell"><button class="delete-button">Slett</button></div>
+
+            <div class="table-cell">2024-11-06</div>
+            <div class="table-cell">Penger ut</div>
+            <div class="table-cell">500,00</div>
+            <div class="table-cell"><button class="delete-button">Slett</button></div>
+        </div>
+    </div>
+
+    <!-- Utgifter Section -->
+    <div class="section utgifter">
+        <h2>Faste, og variable utgifter</h2>
+        
+        <!-- Button -->
+        <div class="button-container">
+            <button class="add-button">Legg til utgift</button>
+        </div>
+
+        <!-- Expense Table in Grid Layout -->
+        <div class="expense-table-grid">
+            <div class="table-header">Beskrivelse</div>
+            <div class="table-header">Beløp</div>
+            <div class="table-header">Handling</div>
+
+            <!-- Example Data Rows -->
+            <div class="table-cell">Strøm</div>
+            <div class="table-cell">1500,00</div>
+            <div class="table-cell"><button class="delete-button">Slett</button></div>
+
+            <div class="table-cell">Leie</div>
+            <div class="table-cell">8000,00</div>
+            <div class="table-cell"><button class="delete-button">Slett</button></div>
+        </div>
+    </div>
