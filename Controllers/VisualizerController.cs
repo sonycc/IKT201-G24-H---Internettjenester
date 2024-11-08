@@ -2,7 +2,7 @@
 
 namespace scrumfin.Controllers;
 
-public class Visualizer : Controller
+public class VisualizerController : Controller
 {
     // GET
     public IActionResult Index()
