@@ -1,0 +1,30 @@
+@model IEnumerable<scrumfin.Models.Saving>
+
+<div class="sparing-page">
+    <h2>Alle Sparingsavtaler</h2>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Navn</th>
+            <th>Beløp</th>
+            <th>Handlinger</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model)
+        {
+            <tr>
+                <td>@saving.Name</td>
+                <td>@saving.Amount</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@saving.Id" class="btn btn-info">Detaljer</a>
+                    <a asp-action="Delete" asp-route-id="@saving.Id" class="btn btn-danger">Slett</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <a asp-action="Create" class="btn btn-primary">Ny Sparing</a>
+</div>
