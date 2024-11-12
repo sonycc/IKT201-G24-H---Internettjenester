@@ -19,4 +19,26 @@ html {
 
 body {
   margin-bottom: 60px;
+   /* background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+  /*  Tanker om bakgrunn? liker denne.   */
 }
+
+footer {
+  border-top: 1px solid #ddd; 
+  background-color: #f8f9fa; 
+  padding: 20px 0;
+  text-align: center; 
+  font-size: 0.9em; 
+  color: #6c757d; 
+}
+
+footer a {
+  color: #007bff; 
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline; 
+}
+
+
