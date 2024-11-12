@@ -4,5 +4,7 @@ cmake-build-*
 obj
 venv
 *.db
+*.db-shm
+*.db-wal
 *.pyc
 *.swp
