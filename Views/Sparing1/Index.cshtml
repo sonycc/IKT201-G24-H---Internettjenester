@@ -1,8 +1,7 @@
-@model IEnumerable<scrumfin.Models.Saving>
+@model SavingsIndexViewModel
 
 <div class="sparing-page">
     <h2>Alle Sparingsavtaler</h2>
-
     <table class="table">
         <thead>
         <tr>
@@ -12,19 +11,44 @@
         </tr>
         </thead>
         <tbody>
-        @foreach (var saving in Model)
+        @foreach (var saving in Model.Savings)
         {
-            <tr>
-                <td>@saving.Name</td>
-                <td>@saving.Amount</td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@saving.Id" class="btn btn-info">Detaljer</a>
-                    <a asp-action="Delete" asp-route-id="@saving.Id" class="btn btn-danger">Slett</a>
-                </td>
-            </tr>
+        <tr>
+            <td>@saving.Name</td>
+            <td>@saving.Amount</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@saving.Id" class="btn btn-info">Detaljer</a>
+                <a asp-action="Delete" asp-route-id="@saving.Id" class="btn btn-danger">Slett</a>
+            </td>
+        </tr>
         }
         </tbody>
     </table>
 
     <a asp-action="Create" class="btn btn-primary">Ny Sparing</a>
+
+    <h2>Alle Sparemål</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Måltype</th>
+            <th>Målsum</th>
+            <th>Måldato</th>
+            <th>Knyttet Spareavtale</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var goal in Model.SavingsGoals)
+        {
+        <tr>
+            <td>@goal.GoalType</td>
+            <td>@goal.TargetAmount</td>
+            <td>@goal.TargetDate.ToString("dd.MM.yyyy")</td>
+            <td>@goal.Saving?.Name</td> <!-- Ensure this property is linked properly in your model -->
+        </tr>
+        }
+        </tbody>
+    </table>
+
+    <a asp-action="CreateGoal" class="btn btn-primary">Opprett Sparemål</a>
 </div>

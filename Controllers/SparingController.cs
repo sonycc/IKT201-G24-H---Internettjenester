@@ -1,91 +1,165 @@
 ﻿using scrumfin.Data;
 using scrumfin.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Linq;
 
-namespace scrumfin.Controllers;
-
-public class SparingController : Controller
+namespace scrumfin.Controllers
 {
-    private readonly ILogger<SparingController> _logger;
-    private readonly ApplicationDbContext _db;
-
-    public SparingController(ILogger<SparingController> logger, ApplicationDbContext db)
+    public class SparingController : Controller
     {
-        _logger = logger;
-        _db = db;
-    }
+        private readonly ILogger<SparingController> _logger;
+        private readonly ApplicationDbContext _db;
 
-    // GET: /Sparing/Index
-    public IActionResult Index()
-    {
-        // Henter alle sparingsavtaler fra databasen
-        var savings = _db.Savings.ToList();
-        return View("/Views/Sparing1/Index.cshtml", savings); // Spesifiserer hele stien
-    }
-
-    // GET: /Sparing/Create
-    public IActionResult Create()
-    {
-        // Returnerer view for å opprette en ny sparing
-        return View("/Views/Sparing1/Create.cshtml"); // Spesifiserer hele stien
-    }
-
-    // POST: /Sparing/Create
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Create(Saving saving)
-    {
-        if (ModelState.IsValid)
+        public SparingController(ILogger<SparingController> logger, ApplicationDbContext db)
         {
-            // Legger til ny sparing i databasen og lagrer
-            _db.Savings.Add(saving);
+            _logger = logger;
+            _db = db;
+        }
+
+        // GET: /Sparing/Index
+        public IActionResult Index()
+        {
+            // Retrieve both savings agreements and goals to display on the main page
+            var savings = _db.Savings.ToList();
+            var savingsGoals = _db.SavingsGoals.ToList();
+
+            var viewModel = new SavingsIndexViewModel
+            {
+                Savings = savings,
+                SavingsGoals = savingsGoals ?? new List<SavingsGoal>()
+            };
+
+            return View("/Views/Sparing1/Index.cshtml", viewModel);
+        }
+
+        // GET: /Sparing/Details/5
+        public IActionResult Details(int id)
+        {
+            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
+            if (saving == null)
+            {
+                return NotFound();
+            }
+
+            return View("/Views/Sparing1/Details.cshtml", saving);
+        }
+
+        // GET: /Sparing/Create
+        public IActionResult Create()
+        {
+            return View("/Views/Sparing1/Create.cshtml");
+        }
+
+        // POST: /Sparing/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Saving saving)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Savings.Add(saving);
+                _db.SaveChanges();
+                return RedirectToAction("Index");
+            }
+
+            return View("/Views/Sparing1/Create.cshtml", saving);
+        }
+
+        // GET: /Sparing/CreateGoal
+        public IActionResult CreateGoal()
+        {
+            var savingsList = _db.Savings.ToList();
+            var viewModel = new CreateGoalViewModel
+            {
+                SavingsList = new SelectList(savingsList, "Id", "Name")
+            };
+            return View("/Views/Sparing1/CreateGoal.cshtml", viewModel);
+        }
+
+        // POST: /Sparing/CreateGoal
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CreateGoal(CreateGoalViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                // Set up the new SavingsGoal object
+                var newGoal = new SavingsGoal
+                {
+                    GoalType = viewModel.Goal.GoalType,
+                    TargetAmount = viewModel.Goal.TargetAmount,
+                    TargetDate = viewModel.Goal.TargetDate,
+                    SavingId = viewModel.Goal.SavingId // Link to the selected saving
+                };
+
+                // Add the goal to the database
+                _db.SavingsGoals.Add(newGoal);
+                _db.SaveChanges();
+
+                // Redirect to the Index page to display the updated list
+                return RedirectToAction("Index");
+            }
+
+            // Reload the savings list in case of an error
+            var savingsList = _db.Savings.ToList();
+            viewModel.SavingsList = new SelectList(savingsList, "Id", "Name");
+            return View("/Views/Sparing1/CreateGoal.cshtml", viewModel);
+        }
+
+        // GET: /Sparing/Edit/5
+        public IActionResult Edit(int id)
+        {
+            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
+            if (saving == null)
+            {
+                return NotFound();
+            }
+
+            return View("/Views/Sparing1/Edit.cshtml", saving);
+        }
+
+        // POST: /Sparing/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(Saving saving)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Savings.Update(saving);
+                _db.SaveChanges();
+                return RedirectToAction("Index");
+            }
+
+            return View("/Views/Sparing1/Edit.cshtml", saving);
+        }
+
+        // GET: /Sparing/Delete/5
+        public IActionResult Delete(int id)
+        {
+            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
+            if (saving == null)
+            {
+                return NotFound();
+            }
+
+            return View("/Views/Sparing1/Delete.cshtml", saving);
+        }
+
+        // POST: /Sparing/DeleteConfirmed/5
+        [HttpPost, ActionName("DeleteConfirmed")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
+            if (saving == null)
+            {
+                return NotFound();
+            }
+
+            _db.Savings.Remove(saving);
             _db.SaveChanges();
             return RedirectToAction("Index");
         }
-
-        // Hvis modellen ikke er gyldig, returner skjemaet igjen med feilmeldinger
-        return View("/Views/Sparing1/Create.cshtml", saving); // Spesifiserer hele stien
-    }
-
-    // GET: /Sparing/Details/5
-    public IActionResult Details(int id)
-    {
-        // Henter spesifikk sparing basert på ID
-        var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
-
-        if (saving == null)
-        {
-            return NotFound();
-        }
-
-        return View("/Views/Sparing1/Details.cshtml", saving); // Spesifiserer hele stien
-    }
-
-    // GET: /Sparing/Delete/5
-    public IActionResult Delete(int id)
-    {
-        var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
-        if (saving == null)
-        {
-            return NotFound();
-        }
-
-        return View("/Views/Sparing1/Delete.cshtml", saving); // Spesifiserer hele stien
-    }
-
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public IActionResult DeleteConfirmed(int id)
-    {
-        var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
-        if (saving == null)
-        {
-            return NotFound();
-        }
-
-        _db.Savings.Remove(saving);
-        _db.SaveChanges();
-        return RedirectToAction("Index");
     }
 }
-
