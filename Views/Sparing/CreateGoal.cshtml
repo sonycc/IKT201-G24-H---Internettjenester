@@ -1,0 +1,39 @@
+@model scrumfin.Models.CreateGoalViewModel
+
+<h2>Opprett et Sparemål</h2>
+
+<form asp-action="CreateGoal" method="post">
+    <div class="form-group">
+        <label asp-for="Goal.GoalType">Måltype</label>
+        <select asp-for="Goal.GoalType" class="form-control">
+            <option>Buffer</option>
+            <option>Reise</option>
+            <option>Pensjon</option>
+            <option>Bolig</option>
+            <option>Kjøretøy</option>
+            <option>Opplevelser</option>
+            <option>Familie</option>
+            <option>Annet</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Goal.TargetAmount">Målsum</label>
+        <input asp-for="Goal.TargetAmount" class="form-control" type="number" step="0.01" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Goal.TargetDate">Måldato</label>
+        <input asp-for="Goal.TargetDate" class="form-control" type="date" />
+    </div>
+
+    <div class="form-group">
+        <label for="Goal.SavingId">Knytt til spareavtale</label>
+        <select asp-for="Goal.SavingId" class="form-control" asp-items="Model.SavingsList">
+            <option value="">Velg en spareavtale</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Opprett Sparemål</button>
+    <a asp-action="Index" class="btn btn-secondary">Tilbake</a>
+</form>
