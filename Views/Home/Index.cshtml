@@ -2,11 +2,13 @@
     ViewData["Title"] = "Home Page";
 }
 
+@model List<scrumfin.Models.NewsArticle>
+
 <link rel="stylesheet" href="css/frontpage.css" asp-append-version="true" />
 
 <div> 
     <h1 class="headline">
-        <span class="top-headline">Master Your </span>
+        <span class="hendrin">Master Your </span>
         <span class="middle-headline"> Finances </span>
         <span class="bottom-headline"> with Ease and Confidence</span>
     </h1>
@@ -27,8 +29,8 @@
 
 <div class="get-started-container">
     <div class="cta-button-container">
-    <!-- Get started button should lead you to what 
-    you need to do next for budgeting -->
+        <!-- Get started button should lead you to what 
+        you need to do next for budgeting -->
         <button class="cta-button">Get Started</button>
     </div>
     <div class="budgeting-tip-container">
@@ -41,8 +43,53 @@
     </div>
 </div>
 
+
+
+
+
+
+
+<h2>Latest News</h2>
+<div id="news-display">
+    <h3 id="news-title"></h3>
+    <img id="news-image" src="" alt="News image" width="200" />
+    <p id="news-description"></p>
+    <a id="news-url" href="" target="_blank">Read more</a>
+</div>
+
+<script>
+    let articles = @Html.Raw(Json.Serialize(Model));  // Converts C# model to JSON for JavaScript use
+    let currentIndex = 0;
+
+    function displayArticle(index) {
+        const article = articles[index];
+        document.getElementById("news-title").innerText = article.title;
+        document.getElementById("news-description").innerText = article.description;
+        document.getElementById("news-url").href = article.url;
+
+        // Set the image URL
+        const imageElement = document.getElementById("news-image");
+        if (article.urlToImage) {
+            imageElement.src = article.urlToImage;
+            imageElement.style.display = "block"; // Show image if it exists
+        } else {
+            imageElement.style.display = "none"; // Hide image if no URL is provided
+        }
+    }
+
+    function rotateNews() {
+        displayArticle(currentIndex);
+        currentIndex = (currentIndex + 1) % articles.length;
+    }
+
+    // Start rotation with an 8-second interval
+    displayArticle(currentIndex);
+    setInterval(rotateNews, 8000);
+</script>
+
 <div class="reviews">
     <p>"Scrumfin made budgeting so easy and stress-free!" - Alex R.</p>
     <p>"Good" - Bjorn.</p>
-    <p>"Thank you so much, this really helped me as a cs major" - Christian A.</p>
+    <p>"Thank you so much, this really helped me as a CS major" - Christian A.</p>
 </div>
+
