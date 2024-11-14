@@ -1,0 +1,17 @@
+@model scrumfin.Models.Saving
+
+<h2>Opprett ny sparing</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Expense"></label>
+        <input asp-for="Expense" class="form-control" />
+        <span asp-validation-for="Expense" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CostOfExpense"></label>
+        <input asp-for="CostOfExpense" class="form-control" />
+        <span asp-validation-for="CostOfExpense" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Lagre</button>
+</form>

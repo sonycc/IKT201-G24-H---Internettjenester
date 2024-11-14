@@ -1,0 +1,28 @@
+@model scrumfin.Models.Saving
+
+<h2>Detaljer for Sparing</h2>
+
+<div>
+    <h4>Sparing</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Navn
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Expense
+        </dd>
+        <dt class="col-sm-2">
+            Beløp
+        </dt>
+        <dd class="col-sm-10">
+            @Model.CostOfExpense
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Tilbake til liste</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Rediger</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Slett</a>
+</div>

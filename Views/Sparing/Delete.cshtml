@@ -1,0 +1,15 @@
+@model scrumfin.Models.Saving
+
+<h2>Slett Sparing</h2>
+
+<p>Er du sikker på at du vil slette denne sparingsavtalen?</p>
+<div>
+    <h4>@Model.Expense</h4>
+    <p>Beløp: @Model.CostOfExpense</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Ja, slett</button>
+    <a asp-action="Index" class="btn btn-secondary">Avbryt</a>
+</form>

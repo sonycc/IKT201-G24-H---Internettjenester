@@ -1,38 +1,64 @@
-﻿@model ScrumfinUser
+@model ScrumfinUser
 
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
 
-<h2>User Profile</h2>
-<p>Nickname: @Model.Nickname</p>
-<p>Income: @Model.Income</p>
-<p>Net Income (after fixed expenses): @Model.NetIncome</p>
-<p>Savings (after non-fixed expenses): @Model.SavedIncome</p>
+<div class="sparing-page">
+    <h2>Alle Sparingsavtaler</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Navn</th>
+            <th>Beløp</th>
+            <th>Handlinger</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model.Savings)
+        {
+            <tr>
+                <td>@saving.Expense</td>
+                <td>@saving.CostOfExpense</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@saving.Id" class="btn btn-info">Detaljer</a>
+                    <a asp-action="Delete" asp-route-id="@saving.Id" class="btn btn-danger">Slett</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
 
+    <a asp-action="Create" class="btn btn-primary">Ny Sparing</a>
 
-<div class="container mt-4">
-    <h2 class="text-center">Sparing Side</h2>
+    <h2>Alle Sparemål</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Måltype</th>
+            <th>Målsum</th>
+            <th>Måldato</th>
+            <th>Knyttet Spareavtale</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model.Savings)
+        {
+            @foreach (var goal in saving.SavingsGoals)
+            {
 
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header bg-primary text-white">
-                    Savings Overview
-                </div>
-                <ul class="list-group list-group-flush">
-                    @foreach (var saving in Model.Savings)
-                    {
-                    <li class="list-group-item">
-                        <div class="d-flex justify-content-between">
-                            <span>@saving.Expense</span>
-                            <span class="badge bg-primary">$@saving.CostOfExpense</span>
-                        </div>
-                    </li>
-                    }
-                </ul>
-            </div>
-        </div>
-    </div>
+                <tr>
+                    <td>@goal.GoalType</td>
+                    <td>@goal.TargetAmount</td>
+                    <td>@goal.TargetDate.ToString("dd.MM.yyyy")</td>
+                    <td>@goal.Saving?.Expense</td> <!-- Ensure this property is linked properly in your model -->
+                </tr>
+            }
+        }
+        </tbody >
+        </table >
+        
+
+        <a asp-action="CreateGoal" class="btn btn-primary">Opprett Sparemål</a>
 </div>
