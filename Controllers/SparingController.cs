@@ -68,7 +68,7 @@ public class SparingController : Controller
             var savedIncome = user.SavedIncome;
         
 
-            return View("/Views/Sparing1/Index.cshtml", user);
+            return View("/Views/Sparing/Index.cshtml", user);
         }
 
         // GET: /Sparing/Details/5
@@ -80,13 +80,13 @@ public class SparingController : Controller
                 return NotFound();
             }
 
-            return View("/Views/Sparing1/Details.cshtml", saving);
+            return View("/Views/Sparing/Details.cshtml", saving);
         }
 
         // GET: /Sparing/Create
         public IActionResult Create()
         {
-            return View("/Views/Sparing1/Create.cshtml");
+            return View("/Views/Sparing/Create.cshtml");
         }
 
         // POST: /Sparing/Create
@@ -101,7 +101,7 @@ public class SparingController : Controller
                 return RedirectToAction("Index");
             }
 
-            return View("/Views/Sparing1/Create.cshtml", saving);
+            return View("/Views/Sparing/Create.cshtml", saving);
         }
 
         // GET: /Sparing/CreateGoal
@@ -112,7 +112,7 @@ public class SparingController : Controller
             {
                 SavingsList = new SelectList(savingsList, "Id", "Name")
             };
-            return View("/Views/Sparing1/CreateGoal.cshtml", viewModel);
+            return View("/Views/Sparing/CreateGoal.cshtml", viewModel);
         }
 
         // POST: /Sparing/CreateGoal
@@ -142,7 +142,7 @@ public class SparingController : Controller
             // Reload the savings list in case of an error
             var savingsList = _db.Savings.ToList();
             viewModel.SavingsList = new SelectList(savingsList, "Id", "Name");
-            return View("/Views/Sparing1/CreateGoal.cshtml", viewModel);
+            return View("/Views/Sparing/CreateGoal.cshtml", viewModel);
         }
 
         // GET: /Sparing/Edit/5
@@ -154,7 +154,7 @@ public class SparingController : Controller
                 return NotFound();
             }
 
-            return View("/Views/Sparing1/Edit.cshtml", saving);
+            return View("/Views/Sparing/Edit.cshtml", saving);
         }
 
         // POST: /Sparing/Edit/5
@@ -169,7 +169,7 @@ public class SparingController : Controller
                 return RedirectToAction("Index");
             }
 
-            return View("/Views/Sparing1/Edit.cshtml", saving);
+            return View("/Views/Sparing/Edit.cshtml", saving);
         }
 
         // GET: /Sparing/Delete/5
@@ -181,7 +181,7 @@ public class SparingController : Controller
                 return NotFound();
             }
 
-            return View("/Views/Sparing1/Delete.cshtml", saving);
+            return View("/Views/Sparing/Delete.cshtml", saving);
         }
 
         // POST: /Sparing/DeleteConfirmed/5

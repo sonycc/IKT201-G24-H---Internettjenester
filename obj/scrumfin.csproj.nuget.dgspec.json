@@ -1,27 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Cosie\\ikt201g24hG\\scrumfin\\scrumfin.csproj": {}
+    "C:\\Users\\oscar\\ikt201g24h\\scrumfin\\scrumfin.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Cosie\\ikt201g24hG\\scrumfin\\scrumfin.csproj": {
+    "C:\\Users\\oscar\\ikt201g24h\\scrumfin\\scrumfin.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Cosie\\ikt201g24hG\\scrumfin\\scrumfin.csproj",
+        "projectUniqueName": "C:\\Users\\oscar\\ikt201g24h\\scrumfin\\scrumfin.csproj",
         "projectName": "scrumfin",
-        "projectPath": "C:\\Users\\Cosie\\ikt201g24hG\\scrumfin\\scrumfin.csproj",
-        "packagesPath": "C:\\Users\\Cosie\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Cosie\\ikt201g24hG\\scrumfin\\obj\\",
+        "projectPath": "C:\\Users\\oscar\\ikt201g24h\\scrumfin\\scrumfin.csproj",
+        "packagesPath": "C:\\Users\\oscar\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\oscar\\ikt201g24h\\scrumfin\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Cosie\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\oscar\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -57,6 +55,16 @@
               "target": "Package",
               "version": "[8.0.8, )"
             },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
             "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
               "version": "[8.0.8, )"
@@ -64,6 +72,14 @@
             "Microsoft.EntityFrameworkCore.Tools": {
               "target": "Package",
               "version": "[8.0.8, )"
+            },
+            "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
+              "target": "Package",
+              "version": "[8.0.4, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[8.0.4, )"
             }
           },
           "imports": [
@@ -85,7 +101,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -26,21 +26,5 @@
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.4" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.4" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Compile Remove="Views\Sparing\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Remove="Views\Sparing\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Remove="Views\Sparing\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <_ContentIncludedByDefault Remove="Views\Sparing\Index.cshtml" />
-  </ItemGroup>
-
+  
 </Project>
