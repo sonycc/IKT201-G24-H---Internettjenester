@@ -29,11 +29,8 @@ public class OkonomiController : Controller
         {
             return NotFound("User not found.");
         }
-
-        // Access NetIncome directly, as it is a calculated property
         var netIncome = user.NetIncome;
-
-        // Pass the user model to the view
+        
         return View(user);
     }
     
