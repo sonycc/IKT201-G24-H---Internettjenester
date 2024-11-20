@@ -14,17 +14,23 @@
         <div id="totalAmount">0,00</div>
     </div>
 
+    
     <div class="section kontooversikt">
         <h2>Kontooversikt - penger inn og ut</h2>
         <div class="button-container">
             <button class="add-button" onclick="showTransactionModal()">Legg til penger inn</button>
         </div>
 
-        <div class="transaction-table-grid" id="transactionTable">
+        <div class="expense-table-grid" id="transactionTable">
             <div class="table-header">Dato</div>
             <div class="table-header">Type</div>
             <div class="table-header">Beløp</div>
-            <div class="table-header">Handling</div>
+            @foreach (var income in Model.User!.IncomeTypes)
+            {
+            <div class="table-header">@income.IncomeName</div>
+            <div class="table-header">@income.Amount</div>
+            <div class="table-header">@income.Date</div>
+            }
         </div>
     </div>
 
@@ -50,18 +56,31 @@
 </div>
 
 
+
+
 <div id="transactionModal" class="modal" style="display:none;">
-    <form method="post" asp-action="AddTransaction">
-        <input type="date" name="date" id="transactionDate" placeholder="Dato" required>
-        <input type="number" name="amount" id="transactionAmount" placeholder="Beløp" required>
-        <button type="submit">Add Transaction</button>
+    <form asp-action="CreateIncome" method="post">
+        <div class="form-group">
+            <label for="IncomeName"></label>
+            <input asp-for="IncomeType.IncomeName" class="form-control" maxlength="30" required />
+            <span asp-validation-for="IncomeType.IncomeName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="IncomeAmount"></label>
+            <input asp-for="IncomeType.Amount" type="number" step="1" class="form-control" required />
+            <span asp-validation-for="IncomeType.Amount" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="Date"></label>
+            <input asp-for="IncomeType.Date" type="date" class="form-control" required />
+            <span asp-validation-for="IncomeType.Date" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Expense</button>
     </form>
 </div>
 
 
 
-
-<h2>title</h2>
 
 <div id="expenseModal" class="modal" style="display:none;">
     <form asp-action="CreateExpense" method="post">

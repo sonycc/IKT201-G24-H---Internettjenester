@@ -37,7 +37,8 @@ public class OkonomiController : Controller
         var viewModel = new EconomyViewModel
         {
             User = user,
-            Economy = new Economy()
+            Economy = new Economy(),
+            IncomeType = new IncomeType()
         };
 
         return View(viewModel);
@@ -69,6 +70,38 @@ public class OkonomiController : Controller
 
         
             _db.Economies.Add(newEconomy);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("Index", model);
+        }
+
+        return View("Index", model);
+    }
+    
+    public async Task<IActionResult> CreateIncome(EconomyViewModel model)
+    {
+        var user = await _um.Users
+            .Include(u => u.IncomeTypes)
+            .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+        
+        
+        if (ModelState.IsValid)
+        {
+        
+            var newIncome = new IncomeType
+            {
+                IncomeName = model.IncomeType.IncomeName,
+                Amount = model.IncomeType.Amount,
+                Date = model.IncomeType.Date,
+                userId = user.Id
+            };
+
+        
+            _db.IncomeTypes.Add(newIncome);
             await _db.SaveChangesAsync();
 
             return RedirectToAction("Index", model);
