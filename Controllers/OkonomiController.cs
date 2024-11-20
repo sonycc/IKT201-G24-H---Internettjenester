@@ -77,6 +77,40 @@ public class OkonomiController : Controller
         return View("Index", model);
     }
     
+    public async Task<IActionResult> CreateIncome(EconomyViewModel model)
+    {
+        var user = await _um.Users
+            .Include(u => u.Economies)
+            .Include(u => u.Savings)
+            .Include(u => u.Incomes)
+            .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+        
+        
+        if (ModelState.IsValid)
+        {
+        
+            var newIncome = new IncomeType
+            {
+                IncomeName = model.IncomeType.IncomeName,
+                Amount = model.IncomeType.Amount,
+                Date = model.IncomeType.Date,
+                userId = user.Id
+            };
+
+        
+            _db.IncomeTypes.Add(newIncome);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("Index", model);
+        }
+
+        return View("Index", model);
+    }
+    
     
     
 }

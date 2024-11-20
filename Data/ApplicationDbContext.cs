@@ -14,4 +14,6 @@ public class ApplicationDbContext : IdentityDbContext<ScrumfinUser>
     public DbSet<Models.Economy> Economies { get; set; }
     public DbSet<Models.SavingsGoal> SavingsGoals { get; set; }
     
+    public DbSet<Models.IncomeType> IncomeTypes { get; set; }
+    
 }

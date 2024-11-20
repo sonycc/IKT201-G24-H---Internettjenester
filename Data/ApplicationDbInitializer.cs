@@ -13,10 +13,19 @@ public class ApplicationDbInitializer
         var adminRole = new IdentityRole("Admin");
         rm.CreateAsync(adminRole).Wait();
         
-        var admin = new ScrumfinUser { UserName = "admin@uia.no", Email = "admin@uia.no", EmailConfirmed = true, Nickname = "Fer", Income = 10000 };
+        var admin = new ScrumfinUser { UserName = "admin@uia.no", Email = "admin@uia.no", EmailConfirmed = true, Nickname = "Fer" };
         um.CreateAsync(admin, "Password1.").Wait();
-        var admin2 = new ScrumfinUser { UserName = "fer@uia.no", Email = "fer@uia.no", EmailConfirmed = true, Nickname = "FerTheBear", Income = 100000 };
+        var admin2 = new ScrumfinUser { UserName = "fer@uia.no", Email = "fer@uia.no", EmailConfirmed = true, Nickname = "FerTheBear" };
         um.CreateAsync(admin2, "Password1.").Wait();
+
+        var income1 = new IncomeType { Id = 1, IncomeName = "Work", Amount = 10000, Date = new DateOnly(1998, 10, 14), userId = admin.Id };
+        var income2 = new IncomeType { Id = 2, IncomeName = "Freelancing", Amount = 2500, Date = new DateOnly(2005, 5, 20), userId = admin.Id };
+        var income3 = new IncomeType { Id = 3, IncomeName = "Investments", Amount = 7500, Date = new DateOnly(2010, 3, 15), userId = admin.Id };
+        
+        var income4 = new IncomeType { Id = 4, IncomeName = "Rent", Amount = 1200, Date = new DateOnly(2020, 1, 10), userId = admin2.Id };
+        var income5 = new IncomeType { Id = 5, IncomeName = "Side Business", Amount = 4000, Date = new DateOnly(2021, 6, 25), userId = admin2.Id };
+        var income6 = new IncomeType { Id = 6, IncomeName = "Bonus", Amount = 3000, Date = new DateOnly(2023, 11, 20), userId = admin2.Id };
+        db.IncomeTypes.AddRange(income1, income2, income3, income4, income5, income6, income6);
         
         var saving1 = new Saving { Id = 1, Expense = "Groceries", CostOfExpense = 150, userId = admin.Id };
         var saving2 = new Saving { Id = 2, Expense = "Car Maintenance", CostOfExpense = 300, userId = admin.Id };
