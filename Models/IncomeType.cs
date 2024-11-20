@@ -10,6 +10,6 @@ public class IncomeType
     
     public DateOnly Date { get; set; }
     
-    public string userId { get; set; }
+    public string? userId { get; set; }
     public ScrumfinUser? user { get; set; }
 }

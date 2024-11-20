@@ -37,7 +37,8 @@ public class OkonomiController : Controller
         var viewModel = new EconomyViewModel
         {
             User = user,
-            Economy = new Economy()
+            Economy = new Economy(),
+            IncomeType = new IncomeType()
         };
 
         return View(viewModel);
@@ -80,9 +81,7 @@ public class OkonomiController : Controller
     public async Task<IActionResult> CreateIncome(EconomyViewModel model)
     {
         var user = await _um.Users
-            .Include(u => u.Economies)
-            .Include(u => u.Savings)
-            .Include(u => u.Incomes)
+            .Include(u => u.IncomeTypes)
             .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
         if (user == null)
         {

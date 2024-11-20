@@ -8,14 +8,14 @@ public class ScrumfinUser : IdentityUser
     
     
     //FK til income
-    public ICollection<IncomeType> Incomes { get; set; } = new List<IncomeType>();
+    public ICollection<IncomeType> IncomeTypes { get; set; } = new List<IncomeType>();
     //FK til economy
     public ICollection<Economy> Economies { get; set; } = new List<Economy>();
     
     //FK til savings
     public ICollection<Saving> Savings { get; set; } = new List<Saving>();
     
-    public decimal Income => Incomes?.Sum(e => (decimal)e.Amount) ?? 0;
+    public decimal Income => IncomeTypes?.Sum(e => (decimal)e.Amount) ?? 0;
 
     public decimal NetIncome => Income - (Economies?.Sum(e => e.FixedExpenseCost) ?? 0);
     

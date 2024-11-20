@@ -12,8 +12,8 @@ public class Saving
     
     public int CostOfExpense { get; set; }
     
-    public string userId { get; set; }
-    public ScrumfinUser user { get; set; }
+    public string? userId { get; set; }
+    public ScrumfinUser? user { get; set; }
     
     
     public ICollection<SavingsGoal> SavingsGoals { get; set; } = new List<SavingsGoal>();
