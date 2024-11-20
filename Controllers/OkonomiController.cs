@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using scrumfin.Data;
 using scrumfin.Models;
 
 namespace scrumfin.Controllers;
@@ -10,11 +11,13 @@ public class OkonomiController : Controller
 {
     
     private readonly ILogger<OkonomiController> _logger;
+    private readonly ApplicationDbContext _db;
     private readonly UserManager<ScrumfinUser> _um;
 
-    public OkonomiController(ILogger<OkonomiController> logger, UserManager<ScrumfinUser> um)
+    public OkonomiController(ILogger<OkonomiController> logger, ApplicationDbContext db, UserManager<ScrumfinUser> um)
     {
         _logger = logger;
+        _db = db;
         _um = um;
     }
     
@@ -31,8 +34,49 @@ public class OkonomiController : Controller
         }
         var netIncome = user.NetIncome;
         
-        return View(user);
+        var viewModel = new EconomyViewModel
+        {
+            User = user,
+            Economy = new Economy()
+        };
+
+        return View(viewModel);
     }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateExpense(EconomyViewModel model)
+    {
+        var user = await _um.Users
+            .Include(u => u.Economies)
+            .Include(u => u.Savings)
+            .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
+        if (user == null)
+        {
+            return NotFound("User not found.");
+        }
+        
+        
+        if (ModelState.IsValid)
+        {
+        
+            var newEconomy = new Economy
+            {
+                FixedExpense = model.Economy.FixedExpense,
+                FixedExpenseCost = model.Economy.FixedExpenseCost,
+                Date = model.Economy.Date,
+                userId = user.Id
+            };
+
+        
+            _db.Economies.Add(newEconomy);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("Index", model);
+        }
+
+        return View("Index", model);
+    }
+    
     
     
 }
