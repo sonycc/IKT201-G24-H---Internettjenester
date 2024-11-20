@@ -1,8 +1,45 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+<div style="width: 50%; margin: auto;">
+    <canvas id="pieChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Data for the Pie Chart from ViewBag
+    const labels = @Html.Raw(Json.Serialize(ViewBag.Labels ?? new[] { "Red", "Blue", "Yellow" })); // Default labels
+    const dataValues = @Html.Raw(Json.Serialize(ViewBag.Values ?? new[] { 300, 50, 100 })); // Default values
+
+    // Pie Chart Data
+    const data = {
+        labels: labels,
+        datasets: [{
+            label: 'Dynamic Dataset',
+            data: dataValues,
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)'
+            ],
+            hoverOffset: 4
+        }]
+    };
+
+    // Config and Render
+    const config = {
+        type: 'pie',
+        data: data,
+    };
+
+    new Chart(
+        document.getElementById('pieChart'),
+        config
+    );
+</script>
