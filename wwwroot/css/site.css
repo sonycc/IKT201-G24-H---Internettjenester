@@ -19,16 +19,11 @@ html {
 
 body {
   margin-bottom: 60px;
+
+  /* Background for the whole website */
+  background: linear-gradient(to bottom, #e0f7fa, #ffffff);
 }
 
-body {
-  background-color: #a3d9a5; 
-  color: #2c5f2d;
-}
 
-.sparing-page {
-  background-color: #e0f7df; /* Lys grønn bakgrunn */
-  color: #2c5f2d; /* Mørkere grønn tekst */
-  padding: 20px;
-  border-radius: 8px;
-}
+
+
