@@ -10,11 +10,11 @@
     <li class="nav-item">
         @if (user != null && !string.IsNullOrEmpty(user.Nickname))
         {
-        <span class="nav-link text-dark">Hello, @user.Nickname!</span>
+        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello, @user.Nickname!</a>
         }
         else
         {
-        <span class="nav-link text-dark">Hello, you!"</span>
+        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello, you!</a>
         }
     </li>
     <li class="nav-item">
