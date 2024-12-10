@@ -59,7 +59,11 @@
 </div>
 
 <script>
-    let articles = @Html.Raw(Json.Serialize(Model));  // Converts C# model to JSON for JavaScript use
+    @using System.Text.Json;
+    let articles = @Html.Raw(JsonSerializer.Serialize(Model));
+    console.log("HERE")
+    console.log(articles)
+    
     let currentIndex = 0;
 
     function displayArticle(index) {

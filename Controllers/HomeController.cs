@@ -23,22 +23,18 @@ namespace scrumfin.Controllers
         {
             var articles = new List<NewsArticle>();
 
-            try
+            using var client = new HttpClient();
+            // Add a User-Agent header to identify your application
+            client.DefaultRequestHeaders.Add("User-Agent", "MyFinanceApp/1.0");
+
+            var url = "https://newsapi.org/v2/top-headlines?category=business&country=us&apiKey=7405ecfe9e8a45c5b8bfd5e4e790e9ac";
+            var response = await client.GetAsync(url);
+            var responseBody = await response.Content.ReadAsStringAsync();
+            Console.WriteLine("Response Body:");
+            Console.WriteLine(responseBody);
+
+            if (response.IsSuccessStatusCode)
             {
-                var request = new HttpRequestMessage
-                {
-                    Method = HttpMethod.Get,
-                    RequestUri = new Uri("https://newsapi.org/v2/top-headlines?country=us&apiKey=48637137399742e98102683ec2fc013f"),
-                    Headers =
-                    {
-                        { "X-Api-Key", "48637137399742e98102683ec2fc013f" }
-                    }
-                };
-
-                var response = await _httpClient.SendAsync(request);
-                response.EnsureSuccessStatusCode(); // Throws if not a 200-level status code
-
-                var responseBody = await response.Content.ReadAsStringAsync();
                 var newsData = JsonSerializer.Deserialize<NewsApiResponse>(responseBody);
 
                 if (newsData != null && newsData.Articles != null)
@@ -47,16 +43,21 @@ namespace scrumfin.Controllers
                 }
                 else
                 {
-                    _logger.LogWarning("No articles available from the API response.");
+                    Console.WriteLine("No articles available from the API response.");
                 }
             }
-            catch (Exception ex)
+            else
             {
-                _logger.LogError($"Failed to fetch news articles: {ex.Message}");
+                Console.WriteLine("An error occurred:");
+                Console.WriteLine(responseBody);
             }
 
-            return View(articles); // Return the view with either the articles or an empty list
+            return View(articles);
         }
+
+
+
+
 
         public IActionResult Privacy()
         {
