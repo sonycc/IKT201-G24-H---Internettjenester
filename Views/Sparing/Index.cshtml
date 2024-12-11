@@ -27,41 +27,15 @@
             <td>@saving.CostOfExpense</td>
             <td>
                 <button class="btn btn-info btn-sm" onclick="showDetails(@saving.Id)">Detaljer</button>
-                <a asp-action="Delete" asp-route-id="@saving.Id" class="btn btn-danger btn-sm">Slett</a>
+                <button class="btn btn-danger btn-sm" onclick="showDeleteModal(@saving.Id, '@saving.Expense')">Slett</button>
             </td>
         </tr>
         }
         </tbody>
     </table>
-
-    <h2>Alle Sparemål</h2>
-    <table class="table">
-        <thead>
-        <tr>
-            <th>Måltype</th>
-            <th>Målsum</th>
-            <th>Måldato</th>
-            <th>Knyttet Spareavtale</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach (var saving in Model.Savings)
-        {
-            @foreach (var goal in saving.SavingsGoals)
-            {
-            <tr>
-                <td>@goal.GoalType</td>
-                <td>@goal.TargetAmount</td>
-                <td>@goal.TargetDate.ToString("dd.MM.yyyy")</td>
-                <td>@goal.Saving.Expense</td>
-            </tr>
-            }
-        }
-        </tbody>
-    </table>
 </div>
 
-<!-- Modal -->
+<!-- Modal for Details -->
 <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -71,7 +45,7 @@
             </div>
             <div class="modal-body">
                 <form id="detailsForm">
-                    <input type="hidden" id="savingId" /> <!-- Skjult felt for ID -->
+                    <input type="hidden" id="savingId" />
                     <div class="mb-3">
                         <label for="navn" class="form-label">Navn</label>
                         <input type="text" class="form-control" id="navn" />
@@ -84,7 +58,27 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lukk</button>
-                <button type="button" class="btn btn-primary" id="saveChanges">Lagre endringer</button>
+                <button type="button" class="btn btn-primary" onclick="saveDetails()">Lagre endringer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Delete Confirmation -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Bekreft sletting</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Er du sikker på at du vil slette sparingsavtalen: <strong id="deleteSavingName"></strong>?</p>
+                <input type="hidden" id="deleteSavingId" />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
+                <button type="button" class="btn btn-danger" onclick="deleteSaving()">Ja, slett</button>
             </div>
         </div>
     </div>
@@ -93,40 +87,39 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Funksjon for å hente detaljer
+    // Fetch and show details in the modal
     function showDetails(id) {
-        console.log("Henter detaljer for ID:", id);
+        console.log("Fetching details for ID:", id);
         $.ajax({
-            url: '/Sparing/Details',
+            url: `/Sparing/Details?id=${id}`,
             type: 'GET',
-            data: { id: id },
             success: function (result) {
-                console.log("Respons fra server:", result);
+                console.log("Details fetched:", result);
                 if (result && result.id) {
                     $('#navn').val(result.navn);
                     $('#belop').val(result.belop);
-                    $('#savingId').val(result.id); // Sett ID
-                    console.log("ID satt i skjult felt:", $('#savingId').val());
-                    $('#detailsModal').modal('show'); // Vis modal
+                    $('#savingId').val(result.id);
+                    $('#detailsModal').modal('show');
                 } else {
-                    alert("Ingen gyldige data returnert fra serveren.");
+                    alert("Ingen gyldige data returnert.");
                 }
             },
-            error: function () {
-                alert('Kunne ikke laste detaljene.');
+            error: function (xhr) {
+                console.error("Error fetching details:", xhr.responseText);
+                alert("Kunne ikke laste detaljer.");
             }
         });
     }
 
-    // Funksjon for å lagre endringer
-    $('#saveChanges').click(function () {
+    // Save updated details
+    function saveDetails() {
         const updatedDetails = {
-            Id: $('#savingId').val(), // ID fra skjult felt
-            Expense: $('#navn').val(), // Navn fra input-feltet
-            CostOfExpense: parseFloat($('#belop').val()) // Konverter beløp til tall
+            Id: $('#savingId').val(),
+            Expense: $('#navn').val(),
+            CostOfExpense: parseFloat($('#belop').val())
         };
 
-        console.log("Data som sendes til server:", updatedDetails);
+        console.log("Saving updated details:", updatedDetails);
 
         $.ajax({
             url: '/Sparing/Edit',
@@ -134,15 +127,49 @@
             contentType: 'application/json',
             data: JSON.stringify(updatedDetails),
             success: function () {
+                $('#detailsModal').modal('hide');
                 alert('Endringer lagret!');
-                location.reload(); // Oppdater siden
+                location.reload();
             },
             error: function (xhr) {
-                alert('Kunne ikke lagre endringer!');
-                console.error(xhr.responseText);
+                console.error("Error saving details:", xhr.responseText);
+                alert('Kunne ikke lagre endringer.');
             }
         });
-    });
+    }
+
+    // Show delete confirmation modal
+    function showDeleteModal(id, name) {
+        console.log("Preparing to delete ID:", id);
+        $('#deleteSavingName').text(name);
+        $('#deleteSavingId').val(id);
+        $('#deleteModal').modal('show');
+    }
+
+    // Confirm and delete saving
+    function deleteSaving() {
+        const id = $('#deleteSavingId').val();
+        console.log("Deleting ID:", id);
+        $.ajax({
+            url: `/Sparing/DeleteConfirmed`,
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(id),
+            success: function (response) {
+                if (response.success) {
+                    $('#deleteModal').modal('hide');
+                    alert('Slettet sparingsavtale!');
+                    location.reload();
+                } else {
+                    alert("Kunne ikke slette sparingsavtale.");
+                }
+            },
+            error: function (xhr) {
+                console.error("Error during deletion:", xhr.responseText);
+                alert('Kunne ikke slette sparingsavtale.');
+            }
+        });
+    }
 </script>
 </body>
 </html>

@@ -5,8 +5,38 @@
 
 <p>Er du sikker på at du vil slette spareavtalen: <strong>@Model.Expense</strong> med beløp <strong>@Model.CostOfExpense</strong>?</p>
 
-<form asp-action="DeleteConfirmedPost" method="post">
-    <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Ja, slett</button>
-    <a asp-action="Index" class="btn btn-secondary">Avbryt</a>
-</form>
+<!-- Skjult felt for å lagre ID -->
+<input type="hidden" id="deleteSavingId" value="@Model.Id" />
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
+    <button type="button" class="btn btn-danger" id="confirmDelete">Ja, slett</button>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on("click", "#confirmDelete", function () {
+            const id = $("#deleteSavingId").val(); // Henter ID fra skjult felt
+            console.log("Sletter spareavtale med ID:", id);
+
+            $.ajax({
+                url: '/Sparing/DeleteConfirmed',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(id), // Send ID som JSON
+                success: function (response) {
+                    if (response.success) {
+                        alert("Spareavtalen ble slettet.");
+                        location.reload(); // Oppdater siden
+                    } else {
+                        alert("Noe gikk galt. Kunne ikke slette spareavtalen.");
+                    }
+                },
+                error: function (xhr) {
+                    console.error("Feil ved sletting:", xhr.responseText);
+                    alert("Kunne ikke slette spareavtalen. Prøv igjen.");
+                }
+            });
+        });
+    </script>
+}

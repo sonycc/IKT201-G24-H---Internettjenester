@@ -34,11 +34,11 @@ namespace scrumfin.Controllers
 
             if (user == null)
             {
-                _logger.LogWarning("Bruker ikke funnet for {UserName}", User.Identity.Name);
+                _logger.LogWarning("User not found for {UserName}", User.Identity.Name);
                 return NotFound("User not found.");
             }
 
-            _logger.LogInformation("Hentet sparingsavtaler for {UserName}", User.Identity.Name);
+            _logger.LogInformation("Fetched savings for user {UserName}", User.Identity.Name);
             return View("/Views/Sparing/Index.cshtml", user);
         }
 
@@ -46,17 +46,17 @@ namespace scrumfin.Controllers
         [HttpGet]
         public IActionResult Details(int id)
         {
-            _logger.LogInformation("Henter detaljer for sparingsavtale med ID: {Id}", id);
-            var sparing = _db.Savings.FirstOrDefault(s => s.Id == id);
+            _logger.LogInformation("Fetching details for saving ID: {Id}", id);
+            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
 
-            if (sparing == null)
+            if (saving == null)
             {
-                _logger.LogWarning("Ingen sparingsavtale funnet for ID: {Id}", id);
-                return NotFound(new { message = "Sparingsavtale ikke funnet" });
+                _logger.LogWarning("No saving found for ID: {Id}", id);
+                return NotFound(new { message = "Saving not found" });
             }
 
-            _logger.LogInformation("Fant sparingsavtale: {@Sparing}", sparing);
-            return Json(new { id = sparing.Id, navn = sparing.Expense, belop = sparing.CostOfExpense });
+            _logger.LogInformation("Found saving: {@Saving}", saving);
+            return Json(new { id = saving.Id, navn = saving.Expense, belop = saving.CostOfExpense });
         }
 
         // GET: /Sparing/Create
@@ -74,11 +74,11 @@ namespace scrumfin.Controllers
             {
                 _db.Savings.Add(saving);
                 _db.SaveChanges();
-                _logger.LogInformation("Opprettet ny sparingsavtale: {@Saving}", saving);
+                _logger.LogInformation("Created new saving: {@Saving}", saving);
                 return RedirectToAction("Index");
             }
 
-            _logger.LogWarning("ModelState er ugyldig ved oppretting av sparingsavtale: {Errors}",
+            _logger.LogWarning("Invalid model state for saving creation: {Errors}",
                 ModelState.Values.SelectMany(v => v.Errors));
             return View("/Views/Sparing/Create.cshtml", saving);
         }
@@ -111,11 +111,11 @@ namespace scrumfin.Controllers
 
                 _db.SavingsGoals.Add(newGoal);
                 _db.SaveChanges();
-                _logger.LogInformation("Opprettet nytt mål: {@SavingsGoal}", newGoal);
+                _logger.LogInformation("Created new savings goal: {@SavingsGoal}", newGoal);
                 return RedirectToAction("Index");
             }
 
-            _logger.LogWarning("ModelState er ugyldig ved oppretting av mål: {Errors}",
+            _logger.LogWarning("Invalid model state for goal creation: {Errors}",
                 ModelState.Values.SelectMany(v => v.Errors));
             var savingsList = _db.Savings.ToList();
             viewModel.SavingsList = new SelectList(savingsList, "Id", "Expense");
@@ -128,11 +128,11 @@ namespace scrumfin.Controllers
         {
             if (saving == null)
             {
-                _logger.LogError("Mottatt null-objekt i Edit-metoden.");
-                return BadRequest(new { message = "Ugyldige data mottatt." });
+                _logger.LogError("Null object received in Edit method.");
+                return BadRequest(new { message = "Invalid data received." });
             }
 
-            _logger.LogInformation("Oppdaterer sparingsavtale med data: {@Saving}", saving);
+            _logger.LogInformation("Updating saving with data: {@Saving}", saving);
 
             if (ModelState.IsValid)
             {
@@ -140,8 +140,8 @@ namespace scrumfin.Controllers
 
                 if (existingSaving == null)
                 {
-                    _logger.LogWarning("Sparingsavtale med ID {Id} ble ikke funnet.", saving.Id);
-                    return NotFound(new { message = "Sparingsavtale ikke funnet." });
+                    _logger.LogWarning("Saving with ID {Id} not found.", saving.Id);
+                    return NotFound(new { message = "Saving not found." });
                 }
 
                 existingSaving.Expense = saving.Expense;
@@ -152,19 +152,19 @@ namespace scrumfin.Controllers
                 try
                 {
                     _db.SaveChanges();
-                    _logger.LogInformation("Sparingsavtale oppdatert: {@Saving}", existingSaving);
+                    _logger.LogInformation("Updated saving: {@Saving}", existingSaving);
                     return Json(new { success = true });
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Feil oppstod under oppdatering av sparingsavtale.");
-                    return StatusCode(500, new { message = "Kunne ikke lagre endringer. Intern feil." });
+                    _logger.LogError(ex, "Error occurred while updating saving.");
+                    return StatusCode(500, new { message = "Failed to save changes. Internal error." });
                 }
             }
 
-            _logger.LogWarning("ModelState er ugyldig ved oppdatering: {Errors}",
+            _logger.LogWarning("Invalid model state for update: {Errors}",
                 ModelState.Values.SelectMany(v => v.Errors));
-            return BadRequest(new { message = "Validering feilet." });
+            return BadRequest(new { message = "Validation failed." });
         }
 
         // GET: /Sparing/Delete/5
@@ -173,29 +173,29 @@ namespace scrumfin.Controllers
             var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
             if (saving == null)
             {
-                _logger.LogWarning("Ingen sparingsavtale funnet for sletting med ID: {Id}", id);
+                _logger.LogWarning("No saving found for deletion with ID: {Id}", id);
                 return NotFound();
             }
 
             return View("/Views/Sparing/Delete.cshtml", saving);
         }
 
-        // POST: /Sparing/DeleteConfirmed/5
-        [HttpPost, ActionName("DeleteConfirmed")]
-        [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        // POST: /Sparing/DeleteConfirmed
+        [HttpPost]
+        public IActionResult DeleteConfirmed([FromBody] int id)
         {
             var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
             if (saving == null)
             {
-                _logger.LogWarning("Ingen sparingsavtale funnet for sletting med ID: {Id}", id);
-                return NotFound();
+                _logger.LogWarning("No saving found for deletion with ID: {Id}", id);
+                return NotFound(new { message = "Saving not found" });
             }
 
             _db.Savings.Remove(saving);
             _db.SaveChanges();
-            _logger.LogInformation("Slettet sparingsavtale med ID: {Id}", id);
-            return RedirectToAction("Index");
+            _logger.LogInformation("Deleted saving with ID: {Id}", id);
+
+            return Json(new { success = true });
         }
     }
 }
