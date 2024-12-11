@@ -18,10 +18,6 @@ namespace scrumfin.Models
         [Required]
         [DataType(DataType.Date)]
         public DateTime TargetDate { get; set; } // Måldato
-
-        [Required]
-        public string Account { get; set; } // Konto (choose account)
-
         public int SavingId { get; set; } // Link to a saving
         public Saving Saving { get; set; } // Navigation property to link to Saving
     }

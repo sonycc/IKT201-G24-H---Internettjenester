@@ -11,7 +11,7 @@
 
     <div class="section total-amount">
         <h2>Total Amount Left</h2>
-        <div id="totalAmount">0,00</div>
+        <div id="totalAmount">@Model.User.NetIncome</div>
     </div>
 
     
@@ -39,7 +39,9 @@
         <h2>Faste, og variable utgifter</h2>
         <div class="button-container">
             <button class="add-button" onclick="showExpenseModal()">Legg til utgift</button>
+            <button class="close-button" data-modal-id="transactionModal">×</button>
         </div>
+        
 
         <div class="expense-table-grid" id="expenseTable">
             <div class="table-header">Beskrivelse</div>
