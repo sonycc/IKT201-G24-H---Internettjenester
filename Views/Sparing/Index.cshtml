@@ -33,7 +33,34 @@
         }
         </tbody>
     </table>
+
+    <h2>Alle Sparemål</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Måltype</th>
+            <th>Målsum</th>
+            <th>Måldato</th>
+            <th>Knyttet Spareavtale</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model.Savings)
+        {
+        @foreach (var goal in saving.SavingsGoals)
+        {
+        <tr>
+            <td>@goal.GoalType</td>
+            <td>@goal.TargetAmount</td>
+            <td>@goal.TargetDate.ToString("dd.MM.yyyy")</td>
+            <td>@goal.Saving.Expense</td>
+        </tr>
+        }
+        }
+        </tbody>
+    </table>
 </div>
+
 
 <!-- Modal for Details -->
 <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
@@ -101,12 +128,10 @@
                     $('#savingId').val(result.id);
                     $('#detailsModal').modal('show');
                 } else {
-                    alert("Ingen gyldige data returnert.");
                 }
             },
             error: function (xhr) {
                 console.error("Error fetching details:", xhr.responseText);
-                alert("Kunne ikke laste detaljer.");
             }
         });
     }
@@ -128,12 +153,10 @@
             data: JSON.stringify(updatedDetails),
             success: function () {
                 $('#detailsModal').modal('hide');
-                alert('Endringer lagret!');
                 location.reload();
             },
             error: function (xhr) {
                 console.error("Error saving details:", xhr.responseText);
-                alert('Kunne ikke lagre endringer.');
             }
         });
     }
@@ -158,15 +181,12 @@
             success: function (response) {
                 if (response.success) {
                     $('#deleteModal').modal('hide');
-                    alert('Slettet sparingsavtale!');
                     location.reload();
                 } else {
-                    alert("Kunne ikke slette sparingsavtale.");
                 }
             },
             error: function (xhr) {
                 console.error("Error during deletion:", xhr.responseText);
-                alert('Kunne ikke slette sparingsavtale.');
             }
         });
     }
