@@ -33,6 +33,32 @@
         }
         </tbody>
     </table>
+
+    <h2>Alle Sparemål</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Måltype</th>
+            <th>Målsum</th>
+            <th>Måldato</th>
+            <th>Knyttet Spareavtale</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model.Savings)
+        {
+            @foreach (var goal in saving.SavingsGoals)
+            {
+            <tr>
+                <td>@goal.GoalType</td>
+                <td>@goal.TargetAmount</td>
+                <td>@goal.TargetDate.ToString("dd.MM.yyyy")</td>
+                <td>@goal.Saving.Expense</td>
+            </tr>
+            }
+        }
+        </tbody>
+    </table>
 </div>
 
 <!-- Modal -->
