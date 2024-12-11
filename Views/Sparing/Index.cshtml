@@ -11,6 +11,9 @@
 <body>
 <div class="container mt-4">
     <h2>Alle Sparingsavtaler</h2>
+    <div class="mb-3">
+        <button class="btn btn-success btn-sm" onclick="showCreateModal()">Opprett ny Sparing</button>
+    </div>
     <table class="table table-striped">
         <thead>
         <tr>
@@ -34,6 +37,7 @@
         </tbody>
     </table>
 
+    <!-- Spare Goals -->
     <h2>Alle Sparemål</h2>
     <table class="table">
         <thead>
@@ -61,27 +65,52 @@
     </table>
 </div>
 
+<!-- Create Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Opprett ny Sparing</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createForm">
+                    <div class="mb-3">
+                        <label for="createName" class="form-label">Navn</label>
+                        <input type="text" id="createName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="createAmount" class="form-label">Beløp</label>
+                        <input type="number" id="createAmount" class="form-control" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lukk</button>
+                <button type="button" class="btn btn-primary" onclick="createSaving()">Lagre</button>
+            </div>
+        </div>
+    </div>
+</div>
 
-<!-- Modal for Details -->
+<!-- Details Modal -->
 <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="detailsModalLabel">Detaljer</h5>
+                <h5 class="modal-title">Detaljer</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="detailsForm">
-                    <input type="hidden" id="savingId" />
-                    <div class="mb-3">
-                        <label for="navn" class="form-label">Navn</label>
-                        <input type="text" class="form-control" id="navn" />
-                    </div>
-                    <div class="mb-3">
-                        <label for="belop" class="form-label">Beløp</label>
-                        <input type="number" class="form-control" id="belop" />
-                    </div>
-                </form>
+                <input type="hidden" id="savingId" />
+                <div class="mb-3">
+                    <label for="navn" class="form-label">Navn</label>
+                    <input type="text" class="form-control" id="navn" />
+                </div>
+                <div class="mb-3">
+                    <label for="belop" class="form-label">Beløp</label>
+                    <input type="number" class="form-control" id="belop" />
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lukk</button>
@@ -91,12 +120,12 @@
     </div>
 </div>
 
-<!-- Modal for Delete Confirmation -->
+<!-- Delete Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteModalLabel">Bekreft sletting</h5>
+                <h5 class="modal-title">Bekreft sletting</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -114,37 +143,56 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Fetch and show details in the modal
-    function showDetails(id) {
-        console.log("Fetching details for ID:", id);
+    function showCreateModal() {
+        $('#createModal').modal('show');
+    }
+
+    function createSaving() {
+        const name = $('#createName').val();
+        const amount = parseFloat($('#createAmount').val());
+
+        if (!name || isNaN(amount)) {
+            alert("Vennligst fyll ut alle feltene riktig.");
+            return;
+        }
+
         $.ajax({
-            url: `/Sparing/Details?id=${id}`,
-            type: 'GET',
-            success: function (result) {
-                console.log("Details fetched:", result);
-                if (result && result.id) {
-                    $('#navn').val(result.navn);
-                    $('#belop').val(result.belop);
-                    $('#savingId').val(result.id);
-                    $('#detailsModal').modal('show');
-                } else {
-                }
+            url: '/Sparing/Create',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ Expense: name, CostOfExpense: amount }),
+            success: function () {
+                $('#createModal').modal('hide');
+                location.reload();
             },
-            error: function (xhr) {
-                console.error("Error fetching details:", xhr.responseText);
+            error: function () {
+                alert("Kunne ikke opprette ny sparing.");
             }
         });
     }
 
-    // Save updated details
+    function showDetails(id) {
+        $.ajax({
+            url: `/Sparing/Details?id=${id}`,
+            type: 'GET',
+            success: function (result) {
+                $('#savingId').val(result.id);
+                $('#navn').val(result.navn);
+                $('#belop').val(result.belop);
+                $('#detailsModal').modal('show');
+            },
+            error: function () {
+                alert("Kunne ikke hente detaljer.");
+            }
+        });
+    }
+
     function saveDetails() {
         const updatedDetails = {
             Id: $('#savingId').val(),
             Expense: $('#navn').val(),
             CostOfExpense: parseFloat($('#belop').val())
         };
-
-        console.log("Saving updated details:", updatedDetails);
 
         $.ajax({
             url: '/Sparing/Edit',
@@ -155,38 +203,32 @@
                 $('#detailsModal').modal('hide');
                 location.reload();
             },
-            error: function (xhr) {
-                console.error("Error saving details:", xhr.responseText);
+            error: function () {
+                alert("Kunne ikke lagre endringer.");
             }
         });
     }
 
-    // Show delete confirmation modal
     function showDeleteModal(id, name) {
-        console.log("Preparing to delete ID:", id);
         $('#deleteSavingName').text(name);
         $('#deleteSavingId').val(id);
         $('#deleteModal').modal('show');
     }
 
-    // Confirm and delete saving
     function deleteSaving() {
         const id = $('#deleteSavingId').val();
-        console.log("Deleting ID:", id);
+
         $.ajax({
             url: `/Sparing/DeleteConfirmed`,
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(id),
-            success: function (response) {
-                if (response.success) {
-                    $('#deleteModal').modal('hide');
-                    location.reload();
-                } else {
-                }
+            success: function () {
+                $('#deleteModal').modal('hide');
+                location.reload();
             },
-            error: function (xhr) {
-                console.error("Error during deletion:", xhr.responseText);
+            error: function () {
+                alert("Kunne ikke slette sparingsavtale.");
             }
         });
     }
