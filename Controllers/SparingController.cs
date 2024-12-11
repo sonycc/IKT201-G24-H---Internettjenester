@@ -1,86 +1,62 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using scrumfin.Data;
-using scrumfin.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using scrumfin.Data;
+using scrumfin.Models;
 using System.Linq;
+using System.Threading.Tasks;
 
-
-namespace scrumfin.Controllers;
-
-public class SparingController : Controller
+namespace scrumfin.Controllers
 {
-    private readonly ILogger<SparingController> _logger;
-    private readonly ApplicationDbContext _db;
-    private readonly UserManager<ScrumfinUser> _um;
-    
-    public SparingController(ILogger<SparingController> logger, ApplicationDbContext db, UserManager<ScrumfinUser> um)
+    public class SparingController : Controller
     {
-        _logger = logger;
-        _db = db;
-        _um = um;
-    }
-    // GET
-    
-    [Authorize]
-    
-    /*
-    public async Task<IActionResult> Index()
-    {
-        var user = await _um.Users
-            .Include(u => u.Economies)
-            .Include(u => u.Savings)
-            .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
-        if (user == null)
+        private readonly ILogger<SparingController> _logger;
+        private readonly ApplicationDbContext _db;
+        private readonly UserManager<ScrumfinUser> _um;
+
+        public SparingController(ILogger<SparingController> logger, ApplicationDbContext db, UserManager<ScrumfinUser> um)
         {
-            return NotFound("User not found.");
+            _logger = logger;
+            _db = db;
+            _um = um;
         }
-        
-        var savedIncome = user.SavedIncome;
-        
-        return View(user);
-    }
-    */
-    
-    
-      // GET: /Sparing/Index
-    
+
+        // GET: /Sparing/Index
+        [Authorize]
         public async Task<IActionResult> Index()
         {
-            // Retrieve both savings agreements and goals to display on the main page
-            var savings = _db.Savings.ToList();
-            var savingsGoals = _db.SavingsGoals.ToList();
-
-        
             var user = await _um.Users
-                .Include(u => u.Economies)
                 .Include(u => u.Savings)
                 .ThenInclude(s => s.SavingsGoals)
                 .FirstOrDefaultAsync(u => u.UserName == User.Identity.Name);
-            
+
             if (user == null)
             {
+                _logger.LogWarning("Bruker ikke funnet for {UserName}", User.Identity.Name);
                 return NotFound("User not found.");
             }
-        
-            var savedIncome = user.SavedIncome;
-        
 
+            _logger.LogInformation("Hentet sparingsavtaler for {UserName}", User.Identity.Name);
             return View("/Views/Sparing/Index.cshtml", user);
         }
 
         // GET: /Sparing/Details/5
+        [HttpGet]
         public IActionResult Details(int id)
         {
-            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
-            if (saving == null)
+            _logger.LogInformation("Henter detaljer for sparingsavtale med ID: {Id}", id);
+            var sparing = _db.Savings.FirstOrDefault(s => s.Id == id);
+
+            if (sparing == null)
             {
-                return NotFound();
+                _logger.LogWarning("Ingen sparingsavtale funnet for ID: {Id}", id);
+                return NotFound(new { message = "Sparingsavtale ikke funnet" });
             }
 
-            return View("/Views/Sparing/Details.cshtml", saving);
+            _logger.LogInformation("Fant sparingsavtale: {@Sparing}", sparing);
+            return Json(new { id = sparing.Id, navn = sparing.Expense, belop = sparing.CostOfExpense });
         }
 
         // GET: /Sparing/Create
@@ -98,9 +74,12 @@ public class SparingController : Controller
             {
                 _db.Savings.Add(saving);
                 _db.SaveChanges();
+                _logger.LogInformation("Opprettet ny sparingsavtale: {@Saving}", saving);
                 return RedirectToAction("Index");
             }
 
+            _logger.LogWarning("ModelState er ugyldig ved oppretting av sparingsavtale: {Errors}",
+                ModelState.Values.SelectMany(v => v.Errors));
             return View("/Views/Sparing/Create.cshtml", saving);
         }
 
@@ -110,7 +89,7 @@ public class SparingController : Controller
             var savingsList = _db.Savings.ToList();
             var viewModel = new CreateGoalViewModel
             {
-                SavingsList = new SelectList(savingsList, "Id", "Name")
+                SavingsList = new SelectList(savingsList, "Id", "Expense")
             };
             return View("/Views/Sparing/CreateGoal.cshtml", viewModel);
         }
@@ -122,54 +101,70 @@ public class SparingController : Controller
         {
             if (ModelState.IsValid)
             {
-                // Set up the new SavingsGoal object
                 var newGoal = new SavingsGoal
                 {
                     GoalType = viewModel.Goal.GoalType,
                     TargetAmount = viewModel.Goal.TargetAmount,
                     TargetDate = viewModel.Goal.TargetDate,
-                    SavingId = viewModel.Goal.SavingId // Link to the selected saving
+                    SavingId = viewModel.Goal.SavingId
                 };
 
-                // Add the goal to the database
                 _db.SavingsGoals.Add(newGoal);
                 _db.SaveChanges();
-
-                // Redirect to the Index page to display the updated list
+                _logger.LogInformation("Opprettet nytt mål: {@SavingsGoal}", newGoal);
                 return RedirectToAction("Index");
             }
 
-            // Reload the savings list in case of an error
+            _logger.LogWarning("ModelState er ugyldig ved oppretting av mål: {Errors}",
+                ModelState.Values.SelectMany(v => v.Errors));
             var savingsList = _db.Savings.ToList();
-            viewModel.SavingsList = new SelectList(savingsList, "Id", "Name");
+            viewModel.SavingsList = new SelectList(savingsList, "Id", "Expense");
             return View("/Views/Sparing/CreateGoal.cshtml", viewModel);
         }
 
-        // GET: /Sparing/Edit/5
-        public IActionResult Edit(int id)
+        // POST: /Sparing/Edit
+        [HttpPost]
+        public IActionResult Edit([FromBody] Saving saving)
         {
-            var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
             if (saving == null)
             {
-                return NotFound();
+                _logger.LogError("Mottatt null-objekt i Edit-metoden.");
+                return BadRequest(new { message = "Ugyldige data mottatt." });
             }
 
-            return View("/Views/Sparing/Edit.cshtml", saving);
-        }
+            _logger.LogInformation("Oppdaterer sparingsavtale med data: {@Saving}", saving);
 
-        // POST: /Sparing/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Edit(Saving saving)
-        {
             if (ModelState.IsValid)
             {
-                _db.Savings.Update(saving);
-                _db.SaveChanges();
-                return RedirectToAction("Index");
+                var existingSaving = _db.Savings.FirstOrDefault(s => s.Id == saving.Id);
+
+                if (existingSaving == null)
+                {
+                    _logger.LogWarning("Sparingsavtale med ID {Id} ble ikke funnet.", saving.Id);
+                    return NotFound(new { message = "Sparingsavtale ikke funnet." });
+                }
+
+                existingSaving.Expense = saving.Expense;
+                existingSaving.CostOfExpense = saving.CostOfExpense;
+
+                _db.Savings.Update(existingSaving);
+
+                try
+                {
+                    _db.SaveChanges();
+                    _logger.LogInformation("Sparingsavtale oppdatert: {@Saving}", existingSaving);
+                    return Json(new { success = true });
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Feil oppstod under oppdatering av sparingsavtale.");
+                    return StatusCode(500, new { message = "Kunne ikke lagre endringer. Intern feil." });
+                }
             }
 
-            return View("/Views/Sparing/Edit.cshtml", saving);
+            _logger.LogWarning("ModelState er ugyldig ved oppdatering: {Errors}",
+                ModelState.Values.SelectMany(v => v.Errors));
+            return BadRequest(new { message = "Validering feilet." });
         }
 
         // GET: /Sparing/Delete/5
@@ -178,6 +173,7 @@ public class SparingController : Controller
             var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
             if (saving == null)
             {
+                _logger.LogWarning("Ingen sparingsavtale funnet for sletting med ID: {Id}", id);
                 return NotFound();
             }
 
@@ -192,12 +188,14 @@ public class SparingController : Controller
             var saving = _db.Savings.FirstOrDefault(s => s.Id == id);
             if (saving == null)
             {
+                _logger.LogWarning("Ingen sparingsavtale funnet for sletting med ID: {Id}", id);
                 return NotFound();
             }
 
             _db.Savings.Remove(saving);
             _db.SaveChanges();
+            _logger.LogInformation("Slettet sparingsavtale med ID: {Id}", id);
             return RedirectToAction("Index");
         }
+    }
 }
-
