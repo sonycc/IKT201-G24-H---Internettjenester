@@ -40,13 +40,7 @@ public class VisualizerController(ApplicationDbContext db, UserManager<ScrumfinU
             year++;
         }
         
-        var ownedExpenses = _db.Economies.Where(x => x.userId == user.Id
-                                                     && x.Date.Month == month
-                                                     && x.Date.Year == year).ToList();
-        ViewBag.Labels = ownedExpenses.Select(x => x.FixedExpense);
-        ViewBag.Values = ownedExpenses.Select(x => x.FixedExpenseCost);
-        ViewBag.Month = month;
-        ViewBag.Year = year;
+git 
 
         
         
