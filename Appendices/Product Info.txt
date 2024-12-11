@@ -1,0 +1,87 @@
+﻿Link to website where the product can be seen
+    N/A
+Username and password for each role ready to use
+            UserName = "admin@uia.no", Password = "Password1."
+            UserName = "fer@uia.no", Password = "Password1."
+            
+Existing demo data to make evaluation easy (initializer)
+
+        var incomes = new List<IncomeType>();
+        var savings = new List<Saving>();
+        var economies = new List<Economy>();
+
+        // Generate incomes for admin
+        for (int i = 1; i <= 20; i++)
+        {
+            incomes.Add(new IncomeType
+            {
+                Id = i,
+                IncomeName = $"Income-{i}",
+                Amount = new Random().Next(1000, 10000),
+                Date = new DateOnly(2024, new Random().Next(10, 13), new Random().Next(1, 28)),
+                userId = admin.Id
+            });
+        }
+
+        // Generate incomes for admin2
+        for (int i = 21; i <= 40; i++)
+        {
+            incomes.Add(new IncomeType
+            {
+                Id = i,
+                IncomeName = $"Income-{i}",
+                Amount = new Random().Next(1000, 10000),
+                Date = new DateOnly(2024, new Random().Next(10, 13), new Random().Next(1, 28)),
+                userId = admin2.Id
+            });
+        }
+
+        // Generate savings for admin
+        for (int i = 1; i <= 20; i++)
+        {
+            savings.Add(new Saving
+            {
+                Id = i,
+                Expense = $"Expense-{i}",
+                CostOfExpense = new Random().Next(100, 1000),
+                userId = admin.Id
+            });
+        }
+
+        // Generate savings for admin2
+        for (int i = 21; i <= 40; i++)
+        {
+            savings.Add(new Saving
+            {
+                Id = i,
+                Expense = $"Expense-{i}",
+                CostOfExpense = new Random().Next(100, 1000),
+                userId = admin2.Id
+            });
+        }
+
+        // Generate economies for admin
+        for (int i = 1; i <= 20; i++)
+        {
+            economies.Add(new Economy
+            {
+                Id = i,
+                FixedExpense = $"FixedExpense-{i}",
+                FixedExpenseCost = new Random().Next(100, 2000),
+                Date = new DateOnly(2024, new Random().Next(10, 13), new Random().Next(1, 28)),
+                userId = admin.Id
+            });
+        }
+
+        // Generate economies for admin2
+        for (int i = 21; i <= 40; i++)
+        {
+            economies.Add(new Economy
+            {
+                Id = i,
+                FixedExpense = $"FixedExpense-{i}",
+                FixedExpenseCost = new Random().Next(100, 2000),
+                Date = new DateOnly(2024, new Random().Next(10, 13), new Random().Next(1, 28)),
+                userId = admin2.Id
+            });
+        }
