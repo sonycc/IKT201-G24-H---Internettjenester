@@ -119,6 +119,14 @@ public class OkonomiController : Controller
         return RedirectToAction("Index");
     }
     
+    public async Task<IActionResult> DeleteIncome(int id)
+    {
+        
+        _db.IncomeTypes.RemoveRange(_db.IncomeTypes.Where(e => e.Id == id));
+        await _db.SaveChangesAsync();
+        return RedirectToAction("Index");
+    }
+    
     
 
     

@@ -35,7 +35,10 @@ ViewData["Title"] = "Scrumfin";
             <div class="table-cell">@income.Date.ToShortDateString()</div>
             <div class="table-cell"> 
                 <button class="edit-button btn btn-primary" data-id="@income.Id">Edit</button>
-                <button class="delete-button btn btn-danger" data-id="@income.Id">Delete</button>
+                <form asp-action="DeleteIncome" method="post" onsubmit="return confirm('Are you sure you want to delete this income');">
+                    <input type="hidden" name="id" value="@income.Id" />
+                    <button class="delete-button btn btn-danger" type="submit" >Delete</button>
+                </form>
             </div>
             }
         </div>
