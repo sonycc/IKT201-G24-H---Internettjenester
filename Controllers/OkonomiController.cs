@@ -110,7 +110,17 @@ public class OkonomiController : Controller
 
         return View("Index", model);
     }
+
+    public async Task<IActionResult> DeleteExpense(int id)
+    {
+        
+        _db.Economies.RemoveRange(_db.Economies.Where(e => e.Id == id));
+        await _db.SaveChangesAsync();
+        return RedirectToAction("Index");
+    }
     
+    
+
     
     
 }
