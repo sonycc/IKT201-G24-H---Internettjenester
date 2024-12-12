@@ -8,6 +8,10 @@ function showExpenseModal() {
     document.getElementById("expenseModal").style.display = "block";
 }
 
+function showExpenseEditModal() {
+    document.getElementById("expenseEditModal").style.display = "block";
+}
+
 document.querySelectorAll('.exit-button').forEach(button => {
     button.addEventListener('click', function() {
         try {
