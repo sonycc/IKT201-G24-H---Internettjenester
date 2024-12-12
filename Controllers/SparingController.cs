@@ -22,7 +22,6 @@ namespace scrumfin.Controllers
             _um = um;
         }
 
-        // GET: /Sparing/Index
         [Authorize]
         public async Task<IActionResult> Index()
         {
@@ -40,7 +39,6 @@ namespace scrumfin.Controllers
             return View("/Views/Sparing/Index.cshtml", user);
         }
 
-        // GET: /Sparing/Details/5
         [HttpGet]
         public IActionResult Details(int id)
         {
@@ -53,10 +51,14 @@ namespace scrumfin.Controllers
                 return NotFound(new { message = "Saving not found" });
             }
 
-            return Json(new { id = saving.Id, navn = saving.Expense, belop = saving.CostOfExpense });
+            return Json(new
+            {
+                id = saving.Id,
+                navn = saving.Expense,
+                belop = saving.CostOfExpense
+            });
         }
 
-        // POST: /Sparing/Create
         [HttpPost]
         public IActionResult Create([FromBody] Saving saving)
         {
@@ -104,8 +106,6 @@ namespace scrumfin.Controllers
             return Json(new { success = true });
         }
 
-
-        // POST: /Sparing/DeleteConfirmed
         [HttpPost]
         public IActionResult DeleteConfirmed([FromBody] int id)
         {
@@ -117,6 +117,29 @@ namespace scrumfin.Controllers
             }
 
             _db.Savings.Remove(saving);
+            _db.SaveChanges();
+
+            return Json(new { success = true });
+        }
+
+        [HttpPost]
+        public IActionResult CreateGoal([FromBody] SavingsGoal goal)
+        {
+            if (goal == null || string.IsNullOrWhiteSpace(goal.GoalType) || goal.TargetAmount <= 0 || goal.SavingId <= 0)
+            {
+                return BadRequest(new { message = "Invalid data received. Please check all fields." });
+            }
+
+            var saving = _db.Savings.FirstOrDefault(s => s.Id == goal.SavingId);
+
+            if (saving == null)
+            {
+                return NotFound(new { message = "Associated saving not found." });
+            }
+
+            goal.Saving = saving;
+
+            _db.SavingsGoals.Add(goal);
             _db.SaveChanges();
 
             return Json(new { success = true });
