@@ -5,22 +5,22 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sparing</title>
+    <title>Saving</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
 </head>
 <body>
 <div class="container mt-4">
-    <h2>Alle Sparingsavtaler</h2>
+    <h2>All savings agreements</h2>
     <div class="mb-3">
-        <button class="btn btn-success btn-sm" onclick="showCreateModal()">Opprett ny Sparing</button>
-        <button class="btn btn-primary btn-sm" onclick="showCreateGoalModal()">Opprett nytt Sparemål</button>
+        <button class="btn btn-success btn-sm" onclick="showCreateModal()">Create new savings agreement</button>
+        <button class="btn btn-primary btn-sm" onclick="showCreateGoalModal()">Create new savings goal</button>
     </div>
     <table class="table table-striped">
         <thead>
         <tr>
-            <th>Navn</th>
-            <th>Beløp</th>
-            <th>Handlinger</th>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -30,8 +30,8 @@
             <td>@saving.Expense</td>
             <td>@saving.CostOfExpense</td>
             <td>
-                <button class="btn btn-info btn-sm" onclick="showDetails(@saving.Id)">Detaljer</button>
-                <button class="btn btn-danger btn-sm" onclick="showDeleteModal(@saving.Id, '@saving.Expense')">Slett</button>
+                <button class="btn btn-info btn-sm" onclick="showDetails(@saving.Id)">Details</button>
+                <button class="btn btn-danger btn-sm" onclick="showDeleteModal(@saving.Id, '@saving.Expense')">Delete</button>
             </td>
         </tr>
         }
@@ -39,14 +39,14 @@
     </table>
 
     <!-- Spare Goals -->
-    <h2>Alle Sparemål</h2>
+    <h2>All savings goals</h2>
     <table class="table">
         <thead>
         <tr>
-            <th>Måltype</th>
-            <th>Målsum</th>
-            <th>Måldato</th>
-            <th>Knyttet Spareavtale</th>
+            <th>Target type</th>
+            <th>Target amount</th>
+            <th>Target date</th>
+            <th>Associated savings agreement</th>
         </tr>
         </thead>
         <tbody>
@@ -71,24 +71,24 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Opprett ny Sparing</h5>
+                <h5 class="modal-title">Create new savings agreement</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form id="createForm">
                     <div class="mb-3">
-                        <label for="createName" class="form-label">Navn</label>
+                        <label for="createName" class="form-label">Name</label>
                         <input type="text" id="createName" class="form-control" required />
                     </div>
                     <div class="mb-3">
-                        <label for="createAmount" class="form-label">Beløp</label>
+                        <label for="createAmount" class="form-label">Amount</label>
                         <input type="number" id="createAmount" class="form-control" required />
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lukk</button>
-                <button type="button" class="btn btn-primary" onclick="createSaving()">Lagre</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="createSaving()">Save</button>
             </div>
         </div>
     </div>
@@ -99,7 +99,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="createGoalModalLabel">Opprett nytt Sparemål</h5>
+                <h5 class="modal-title" id="createGoalModalLabel">Create a new savingsgoal</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -107,29 +107,29 @@
                     <div class="mb-3">
                         <label for="goalType" class="form-label">Måltype</label>
                         <select id="goalType" class="form-control" required>
-                            <option value="">Velg måltype</option>
+                            <option value="">Target type</option>
                             <option>Buffer</option>
-                            <option>Reise</option>
-                            <option>Pensjon</option>
-                            <option>Bolig</option>
-                            <option>Kjøretøy</option>
-                            <option>Opplevelser</option>
-                            <option>Familie</option>
-                            <option>Annet</option>
+                            <option>Travel</option>
+                            <option>Pension</option>
+                            <option>Housing</option>
+                            <option>Vehicle</option>
+                            <option>Adventures</option>
+                            <option>Family</option>
+                            <option>Other</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label for="targetAmount" class="form-label">Målsum</label>
+                        <label for="targetAmount" class="form-label">Target amount</label>
                         <input type="number" id="targetAmount" class="form-control" step="0.01" required />
                     </div>
                     <div class="mb-3">
-                        <label for="targetDate" class="form-label">Måldato</label>
+                        <label for="targetDate" class="form-label">Target savings</label>
                         <input type="date" id="targetDate" class="form-control" required />
                     </div>
                     <div class="mb-3">
-                        <label for="savingId" class="form-label">Knytt til spareavtale</label>
+                        <label for="savingId" class="form-label">Link to savingsagreement</label>
                         <select id="savingId" class="form-control" required>
-                            <option value="">Velg en spareavtale</option>
+                            <option value="">Choose a savings agreement</option>
                             @foreach (var saving in Model.Savings)
                             {
                             <option value="@saving.Id">@saving.Expense</option>
@@ -139,8 +139,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lukk</button>
-                <button type="button" class="btn btn-primary" onclick="createGoal()">Lagre</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="createGoal()">Save</button>
             </div>
         </div>
     </div>
@@ -151,23 +151,23 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Detaljer</h5>
+                <h5 class="modal-title">Details</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="savingId" />
                 <div class="mb-3">
-                    <label for="navn" class="form-label">Navn</label>
+                    <label for="navn" class="form-label">Name</label>
                     <input type="text" class="form-control" id="navn" />
                 </div>
                 <div class="mb-3">
-                    <label for="belop" class="form-label">Beløp</label>
+                    <label for="belop" class="form-label">Amount</label>
                     <input type="number" class="form-control" id="belop" />
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Lukk</button>
-                <button type="button" class="btn btn-primary" onclick="saveDetails()">Lagre endringer</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="saveDetails()">Save changes</button>
             </div>
         </div>
     </div>
@@ -178,16 +178,16 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Bekreft sletting</h5>
+                <h5 class="modal-title">Confirm deletion</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p>Er du sikker på at du vil slette sparingsavtalen: <strong id="deleteSavingName"></strong>?</p>
+                <p>Are you sure you want to delete the savings agreement?: <strong id="deleteSavingName"></strong>?</p>
                 <input type="hidden" id="deleteSavingId" />
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
-                <button type="button" class="btn btn-danger" onclick="deleteSaving()">Ja, slett</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" onclick="deleteSaving()">Yes, delete</button>
             </div>
         </div>
     </div>
