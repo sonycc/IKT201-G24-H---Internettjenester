@@ -1,0 +1,54 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+
+
+
+/* 
+  General table styling
+  https://chatgpt.com/share/670819e2-e52c-800c-831f-6900e708a41d
+*/
+table {
+  border-collapse: collapse; /* Ensures borders do not double */
+  width: 100%;               /* Makes the table full width */
+  margin: 20px 0;            /* Adds margin space around the table */
+}
+
+/* Table header styling */
+th {
+  background-color: #f2f2f2; /* Light gray background for headers */
+  padding: 10px;             /* Padding inside header cells */
+  text-align: left;          /* Aligns header text to the left */
+  border-bottom: 2px solid #ddd; /* Thicker bottom border for header */
+}
+
+/* Table data cell styling */
+td {
+  padding: 10px;             /* Padding inside data cells */
+  border: 1px solid #ddd;    /* Light gray border around data cells */
+}
+
+/* Alternating row colors for readability */
+tr:nth-child(even) {
+  background-color: #f9f9f9; /* Light gray background for even rows */
+}

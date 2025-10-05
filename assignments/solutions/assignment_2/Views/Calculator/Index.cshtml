@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Calculator";
+}
+
+<head>
+    <link rel="stylesheet" href="css/calculator.css">
+</head>
+
+<div class="container" id="Calculator" style="width: 500px">
+
+    <button id="alertButton" class="btn btn-primary" onclick="btn_alertButton()">Show Alert</button>
+
+    <div class="row">
+        <div class="col-sm">
+            <p id="display">0</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm">
+            <button class="operator" id="precentage" onclick="btn_precentage()">%</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="clear" onclick="btn_clear()">CE</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="reset" onclick="btn_reset()">Clear</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="divide" onclick="btn_divide()">/</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+            <button class="operator" id="seven" onclick="btn_seven()">7</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="eight" onclick="btn_eight()">8</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="nine" onclick="btn_nine()">9</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="multiply" onclick="btn_multiply()">*</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+            <button class="operator" id="four" onclick="btn_four()">4</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="five" onclick="btn_five()">5</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="six" onclick="btn_six()">6</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="minus" onclick="btn_minus()">-</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+            <button class="operator" id="one" onclick="btn_one()">1</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="two" onclick="btn_two()">2</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="three" onclick="btn_three()">3</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="plus" onclick="btn_plus()">+</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+            <button class="operator" id="revert" onclick="btn_revert()">+/-</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="zero" onclick="btn_zero()">0</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="decimal" onclick="btn_decimal()">,</button>
+        </div>
+        <div class="col-sm">
+            <button class="operator" id="equals" onclick="btn_equals()">=</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/calculator.js"></script>

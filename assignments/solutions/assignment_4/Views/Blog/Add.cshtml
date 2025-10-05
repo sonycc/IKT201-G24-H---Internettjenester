@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Makin them posts";
+}
+
+@model assignment_4.Models.BlogPost
+
+<h2>Add a New Post</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <p>There are some errors in the form. Please correct them and try again:</p>
+        <ul>
+            @foreach (var state in ViewData.ModelState)
+            {
+                foreach (var error in state.Value.Errors)
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            }
+        </ul>
+    </div>
+}
+
+
+<form asp-action="Add" method="post">
+    <div class="form-group">
+        <label for="Title">Title</label>
+        <input asp-for="Title" class="form-control" id="Title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="Summary">Summary</label>
+        <input asp-for="Summary" class="form-control" id="Summary" />
+        <span asp-validation-for="Summary" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="Content">Content</label>
+        <textarea asp-for="Content" class="form-control" id="Content"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary" id="Submit">Submit</button>
+</form>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
