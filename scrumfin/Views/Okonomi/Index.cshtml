@@ -1,0 +1,124 @@
+﻿@model EconomyViewModel
+
+@{
+ViewData["Title"] = "Scrumfin";
+}
+<link rel="stylesheet" href="css/Kontooversikt.css">
+
+<div class="container">
+    <h1 class="display-4">Økonomi</h1>
+
+   
+    <div class="section total-amount">
+        <h2>Total Amount Left</h2>
+        <div id="totalAmount">@Model.User.NetIncome</div>
+    </div>
+
+
+    <div class="section kontooversikt">
+        <h2>Income</h2>
+        <div class="button-container">
+            <button class="add-button" onclick="showTransactionModal()">Add income</button>
+        </div>
+
+        <div class="expense-table-grid" id="transactionTable">
+            
+            <div class="table-header">Amount</div>
+            <div class="table-header">Type</div>
+            <div class="table-header">Date</div>
+            <div class="table-header">Actions</div> 
+            
+            @foreach (var income in Model.User!.IncomeTypes)
+            {
+            <div class="table-cell">@income.Amount</div>
+            <div class="table-cell">@income.IncomeName</div>
+            <div class="table-cell">@income.Date.ToShortDateString()</div>
+            <div class="table-cell"> 
+                <form asp-action="DeleteIncome" method="post" onsubmit="return confirm('Are you sure you want to delete this income');">
+                    <input type="hidden" name="id" value="@income.Id" />
+                    <button class="delete-button btn btn-danger" type="submit" >Delete</button>
+                </form>
+            </div>
+            }
+        </div>
+    </div>
+
+   
+    <div class="section utgifter">
+        <h2>Expenses</h2>
+        <div class="button-container">
+            <button class="add-button" onclick="showExpenseModal()">Add Expense</button>
+        </div>
+
+        <div class="expense-table-grid" id="expenseTable">
+            
+            <div class="table-header">Description</div>
+            <div class="table-header">Amount</div>
+            <div class="table-header">Date</div>
+            <div class="table-header">Actions</div> 
+
+           
+            @foreach (var expense in Model.User!.Economies)
+            {
+            <div class="table-cell">@expense.FixedExpense</div>
+            <div class="table-cell">@expense.FixedExpenseCost</div>
+            <div class="table-cell">@expense.Date.ToShortDateString()</div>
+            <div class="table-cell"> 
+                <form asp-action="DeleteExpense" method="post" onsubmit="return confirm('Are you sure you want to delete this expense?');">
+                    <input type="hidden" name="id" value="@expense.Id" />
+                    <button class="delete-button btn btn-danger" type="submit" >Delete</button>
+                </form>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+<div id="transactionModal" class="modal" style="display:none;">
+    <form asp-action="CreateIncome" method="post">
+        <div class="form-group">
+            <label for="IncomeName">Income Name</label>
+            <input asp-for="IncomeType.IncomeName" class="form-control" maxlength="30" required />
+            <span asp-validation-for="IncomeType.IncomeName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="IncomeAmount">Amount</label>
+            <input asp-for="IncomeType.Amount" type="number" step="1" class="form-control" required />
+            <span asp-validation-for="IncomeType.Amount" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="Date">Date</label>
+            <input asp-for="IncomeType.Date" type="date" class="form-control" required />
+            <span asp-validation-for="IncomeType.Date" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Income</button>
+        <button type="button" class="btn btn-primary exit-button">Exit</button>
+    </form>
+</div>
+
+<div id="expenseModal" class="modal" style="display:none;">
+    <form asp-action="CreateExpense" method="post">
+        <div class="form-group">
+            <label for="FixedExpense">Description</label>
+            <input asp-for="Economy.FixedExpense" class="form-control" maxlength="30" required />
+            <span asp-validation-for="Economy.FixedExpense" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="FixedExpenseCost">Amount</label>
+            <input asp-for="Economy.FixedExpenseCost" type="number" step="1" class="form-control" required />
+            <span asp-validation-for="Economy.FixedExpenseCost" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="Date">Date</label>
+            <input asp-for="Economy.Date" type="date" class="form-control" required />
+            <span asp-validation-for="Economy.Date" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Expense</button>
+        <button type="button" class="btn btn-primary exit-button">Exit</button>
+    </form>
+</div>
+
+
+
+<script src="js/Kontooversikt.js"></script>

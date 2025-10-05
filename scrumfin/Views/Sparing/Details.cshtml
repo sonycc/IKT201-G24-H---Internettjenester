@@ -1,0 +1,67 @@
+@model scrumfin.Models.Saving
+
+@if (Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+{
+    <!-- Modal Content -->
+    <div>
+        <h4>Detaljer for Sparing</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">Navn</dt>
+            <dd class="col-sm-10">@Model.Expense</dd>
+            <dt class="col-sm-2">Beløp</dt>
+            <dd class="col-sm-10">@Model.CostOfExpense</dd>
+        </dl>
+
+        <button class="btn btn-primary" id="editButton" data-id="@Model.Id">Rediger</button>
+    </div>
+}
+else
+{
+    <!-- Full Page Content -->
+    <h2>Detaljer for Sparing</h2>
+    <div>
+        <h4>Sparing</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">Navn</dt>
+            <dd class="col-sm-10">@Model.Expense</dd>
+            <dt class="col-sm-2">Beløp</dt>
+            <dd class="col-sm-10">@Model.CostOfExpense</dd>
+        </dl>
+    </div>
+
+    <div>
+        <a asp-action="Index" class="btn btn-secondary">Tilbake til liste</a>
+        <button class="btn btn-primary" id="editButton" data-id="@Model.Id">Rediger</button>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Slett</a>
+    </div>
+}
+
+@section Scripts {
+    <script>
+    $(document).on("click", "#editButton", function () {
+        var id = $(this).data("id");
+
+        // AJAX call to fetch the edit form
+        $.ajax({
+            url: "/Sparing/Edit",
+            type: "GET",
+            data: { id: id },
+            success: function (data) {
+                // Load the edit form content into the modal
+                $("#modalContent").html(data);
+
+                // Update the modal title
+                $("#detailsModalLabel").text("Rediger Sparing");
+
+                // Show the modal
+                $("#detailsModal").modal("show");
+            },
+            error: function () {
+                alert("Det oppstod en feil. Kunne ikke laste redigeringsskjemaet.");
+            }
+        });
+    });
+</script>
+}

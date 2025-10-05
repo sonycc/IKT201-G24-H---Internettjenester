@@ -1,0 +1,55 @@
+f92995a  sonycc                         2024-12-05 Added visualizer to menu
+5d0a3f9  Sondre Kvernenes Kristiasnen   2024-12-03 removed obsolete models
+17a6e90  Sondre Kvernenes Kristiasnen   2024-12-03 Merge branch 'main' of ssh://tools.uia.no:7999/ikt201g24h/scrumfin into visualizer
+571a9b8  Sondre Kvernenes Kristiasnen   2024-12-03 Visualizer with month and year select.
+41cbe6f  Oscar Molvik                   2024-11-30 Pull request #18: Fancy header, fixed homepage, added logo
+0d0981c  OssyMolo                       2024-11-29 Fancy header, fixed homepage, added logo
+eff84ee  Oscar Emil Aanensen            2024-11-20 Pull request #17: Kobleogsprell
+5c9513e  oscar aanensen                 2024-11-20 fungerende modell med både inntekt og economy, inntekt blir ikke displayet atm
+70a058b  oscar aanensen                 2024-11-20 Merge branch 'kobleogsprell' of https://tools.uia.no/bitbucket/scm/ikt201g24h/scrumfin into kobleogsprell
+0f0f869  oscar aanensen                 2024-11-20 fungerende modell med både inntekt og economy
+7eac6e8  Sondre Kvernenes Kristiansen   2024-11-20 Pull request #16: Kobleogsprell
+9566e7a  Sondre Kvernenes Kristiasnen   2024-11-20 Merge branch 'main' of ssh://tools.uia.no:7999/ikt201g24h/scrumfin into kobleogsprell
+0192d5a  Sondre Kvernenes Kristiasnen   2024-11-20 added simple pie
+3b342b9  oscar aanensen                 2024-11-20 funker bedre med faste og variable utgifter nu
+676ff0a  oscar aanensen                 2024-11-20 funker men fikk ikke med js
+af7c1a7  Sondre Kvernenes Kristiasnen   2024-11-20 Merge branch 'main' of ssh://tools.uia.no:7999/ikt201g24h/scrumfin into visualizer
+7694e2d  Sondre Kvernenes Kristiansen   2024-11-20 accidentally deleted .gitignore
+a884aac  Sondre Kvernenes Kristiasnen   2024-11-08 commit
+06e3a0e  Sondre Kvernenes Kristiasnen   2024-10-31 init some stuff
+880aec3  Sondre Kvernenes Kristiasnen   2024-11-20 Removed bin, obj and .db files AGAIN
+72130e7  oscar aanensen                 2024-11-19 dateonly type i economy
+1147318  oscar aanensen                 2024-11-19 fiksa bugs rundt sparing
+22f1f41  Sondre Kvernenes Kristiansen   2024-11-14 Pull request #14: Cosier
+7ab152a  iCosier                        2024-11-14 prøvr å løse mergeconflict
+88a80c9  Sondre Kvernenes Kristiansen   2024-11-14 Pull request #15: Added news api
+2c9c730  hendrin                        2024-11-13 Added news api
+2b11478  iCosier                        2024-11-13 sparemål update
+313665e  Arne August Dalene             2024-11-12 Pull request #13: made the buttons interacktable
+1e62b57  Arne August Dalene             2024-11-12 made the buttons interacktable
+806ec3f  Oscar Molvik                   2024-11-12 Pull request #7: frontpage html, css and js, edited footer on shared html
+b095bc3  OssyMolo                       2024-11-12 merge complete
+132cc43  sonycc                         2024-11-12 Remove database files from tracking
+4ce7128  iCosier                        2024-11-11 css for sparing page
+0dce604  OssyMolo                       2024-11-08 Changed link frontpage.css to index.cshtml from layout.cshtml
+b84bbf6  Sondre Kvernenes Kristiasnen   2024-11-08 merge comflicts resolved
+65008ed  Sondre Kvernenes Kristiasnen   2024-11-08 Stop tracking obj directory
+d6bd072  Oscar Emil Aanensen            2024-11-07 Pull request #12: Okonomisiden css og html
+4660f8a  Arne August Dalene             2024-11-07 Okonomisiden css og html
+eedac90  Oscar Emil Aanensen            2024-11-07 Pull request #10: fikse temp db filer
+eb5c103  oscar aanensen                 2024-11-07 fikse temp db filer
+68cd7cc  Oscar Emil Aanensen            2024-11-07 Pull request #9: fiksa en bug
+51bb038  oscar aanensen                 2024-11-07 fiksa en bug
+a3a1580  Oscar Emil Aanensen            2024-11-07 Pull request #8: Utvikling db
+7740c93  oscar aanensen                 2024-11-07 v1 av databasen og ny user type
+7936bf2  oscar aanensen                 2024-11-07 v1 av fungerende db modell
+6d33459  OssyMolo                       2024-11-06 frontpage html, css and js, edited footer on shared html
+bd0039b  Oscar Emil Aanensen            2024-10-31 Pull request #5: fiksa litt i db og pusher før jeg endrer på identityuser
+ef5429c  oscar aanensen                 2024-10-31 fiksa litt i db og pusher før jeg endrer på identityuser
+9bc679f  oscar aanensen                 2024-10-31 la til en til db i economy
+6492cb0  Oscar Emil Aanensen            2024-10-17 Pull request #4: basic db lagt til for sparing og litt design der
+5988a85  oscar aanensen                 2024-10-17 basic db lagt til for sparing og litt design der
+b726c44  Oscar Emil Aanensen            2024-10-17 Pull request #3: la til basic controllere
+2dd628e  oscar aanensen                 2024-10-17 la til basic controllere
+5cf3e2d  Arne August Dalene             2024-10-17 gitignore
+20509b0  Arne August Dalene             2024-10-17 init

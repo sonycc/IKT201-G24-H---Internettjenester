@@ -1,0 +1,25 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model scrumfin.Models.Saving
+
+<h2>Rediger Sparing</h2>
+
+<form asp-action="Edit" method="post">
+    <div class="form-group">
+        <label asp-for="Expense"></label>
+        <input asp-for="Expense" class="form-control" />
+        <span asp-validation-for="Expense" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CostOfExpense"></label>
+        <input asp-for="CostOfExpense" class="form-control" />
+        <span asp-validation-for="CostOfExpense" class="text-danger"></span>
+    </div>
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-primary">Lagre endringer</button>
+    <a asp-action="Index" class="btn btn-secondary">Avbryt</a>
+</form>
+
+@section Scripts {
+@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

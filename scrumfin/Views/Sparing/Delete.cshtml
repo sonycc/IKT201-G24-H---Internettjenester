@@ -1,0 +1,67 @@
+@model scrumfin.Models.Saving
+
+@if (Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+{
+    <!-- Modal Content for AJAX-based Request -->
+    <div>
+        <h4>Bekreft sletting</h4>
+        <p>Er du sikker på at du vil slette denne sparingsavtalen?</p>
+        <dl class="row">
+            <dt class="col-sm-3">Navn</dt>
+            <dd class="col-sm-9">@Model.Expense</dd>
+            <dt class="col-sm-3">Beløp</dt>
+            <dd class="col-sm-9">@Model.CostOfExpense</dd>
+        </dl>
+
+        <div class="modal-footer">
+            <button class="btn btn-danger" id="confirmDeleteButton" data-id="@Model.Id">Ja, slett</button>
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Full Page Content for Non-AJAX Request -->
+    <h2>Bekreft sletting</h2>
+    <p>Er du sikker på at du vil slette denne sparingsavtalen?</p>
+    <dl class="row">
+        <dt class="col-sm-3">Navn</dt>
+        <dd class="col-sm-9">@Model.Expense</dd>
+        <dt class="col-sm-3">Beløp</dt>
+        <dd class="col-sm-9">@Model.CostOfExpense</dd>
+    </dl>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Ja, slett</button>
+        <a asp-action="Index" class="btn btn-secondary">Avbryt</a>
+    </form>
+}
+
+@section Scripts {
+    <script>
+        $(document).on("click", "#confirmDeleteButton", function () {
+            const id = $(this).data("id"); // Get ID from the button data attribute
+            console.log("Sletter spareavtale med ID:", id);
+
+            $.ajax({
+                url: '/Sparing/DeleteConfirmed',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(id), // Send the ID as JSON
+                success: function (response) {
+                    if (response.success) {
+                        alert("Spareavtalen ble slettet.");
+                        location.reload(); // Refresh the page
+                    } else {
+                        alert("Noe gikk galt. Kunne ikke slette spareavtalen.");
+                    }
+                },
+                error: function (xhr) {
+                    console.error("Feil ved sletting:", xhr.responseText);
+                    alert("Kunne ikke slette spareavtalen. Prøv igjen.");
+                }
+            });
+        });
+    </script>
+}

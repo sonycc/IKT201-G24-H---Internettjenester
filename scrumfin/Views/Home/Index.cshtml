@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<scrumfin.Models.NewsArticle>
+
+<link rel="stylesheet" href="css/frontpage.css" asp-append-version="true" />
+
+
+<div class="the-whole-thing">
+<div> 
+    <h1 class="headline">
+        <span class="top-headline">Master Your </span>
+        <span class="middle-headline"> Finances </span>
+        <span class="bottom-headline"> with Ease and Confidence</span>
+    </h1>
+</div>
+
+<div class="sub-headline-container">
+    <div class="sub-headline-content">
+        <p class="sub-headline">
+            Scrumfin offers simple tools and guidance for smart saving,
+            easy budgeting, and confident investing,
+            empowering everyone to reach financial success.
+        </p>
+    </div>
+    <div class="image-container">
+        <img class="pixabay-stonks" src="img/frontpage-pixabay-photo.png" alt="Financial growth illustration">
+    </div>
+</div>
+
+<div class="get-started-container">
+    <div class="cta-button-container">
+        <!-- Get started button should lead you to what 
+        you need to do next for budgeting -->
+        <button  class="cta-button" onclick="window.location.href='/okonomi'">Get Started</button>
+    </div>
+    <div class="budgeting-tip-container">
+        <div>
+            <p class="budgeting-tip"> Click for budgeting tips! </p>
+        </div>
+        <div>
+            <button class="tip-button" onclick="showNewTip()"> Get Tip! </button>
+        </div>
+    </div>
+</div>
+
+
+<h2>Latest News</h2>
+<div id="news-display">
+    <h3 id="news-title"></h3>
+    <img id="news-image" src="" alt="News image" width="200" />
+    <p id="news-description"></p>
+    <a id="news-url" href="" target="_blank">Read more</a>
+</div>
+
+<script>
+    @using System.Text.Json;
+    let articles = @Html.Raw(JsonSerializer.Serialize(Model));
+    console.log("HERE")
+    console.log(articles)
+    
+    let currentIndex = 0;
+
+    function displayArticle(index) {
+        const article = articles[index];
+        document.getElementById("news-title").innerText = article.title;
+        document.getElementById("news-description").innerText = article.description;
+        document.getElementById("news-url").href = article.url;
+
+        // Set the image URL
+        const imageElement = document.getElementById("news-image");
+        if (article.urlToImage) {
+            imageElement.src = article.urlToImage;
+            imageElement.style.display = "block"; // Show image if it exists
+        } else {
+            imageElement.style.display = "none"; // Hide image if no URL is provided
+        }
+    }
+
+    function rotateNews() {
+        displayArticle(currentIndex);
+        currentIndex = (currentIndex + 1) % articles.length;
+    }
+
+    // Start rotation with an 8-second interval
+    displayArticle(currentIndex);
+    setInterval(rotateNews, 8000);
+</script>
+
+<div class="reviews">
+    <p>"Scrumfin made budgeting so easy and stress-free!" - Alex R.</p>
+    <p>"Good" - Bjorn.</p>
+    <p>"Thank you so much, this really helped me as a CS major" - Christian A.</p>
+</div>
+
+</div>

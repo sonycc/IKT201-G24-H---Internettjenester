@@ -1,0 +1,322 @@
+@model scrumfin.Models.ScrumfinUser
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saving</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container mt-4">
+    <h2>All savings agreements</h2>
+    <div class="mb-3">
+        <button class="btn btn-success btn-sm" onclick="showCreateModal()">Create new savings agreement</button>
+        <button class="btn btn-primary btn-sm" onclick="showCreateGoalModal()">Create new savings goal</button>
+    </div>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model.Savings)
+        {
+        <tr>
+            <td>@saving.Expense</td>
+            <td>@saving.CostOfExpense</td>
+            <td>
+                <button class="btn btn-info btn-sm" onclick="showDetails(@saving.Id)">Details</button>
+                <button class="btn btn-danger btn-sm" onclick="showDeleteModal(@saving.Id, '@saving.Expense')">Delete</button>
+            </td>
+        </tr>
+        }
+        </tbody>
+    </table>
+
+    <!-- Spare Goals -->
+    <h2>All savings goals</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Target type</th>
+            <th>Target amount</th>
+            <th>Target date</th>
+            <th>Associated savings agreement</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var saving in Model.Savings)
+        {
+        @foreach (var goal in saving.SavingsGoals)
+        {
+        <tr>
+            <td>@goal.GoalType</td>
+            <td>@goal.TargetAmount</td>
+            <td>@goal.TargetDate.ToString("dd.MM.yyyy")</td>
+            <td>@goal.Saving.Expense</td>
+        </tr>
+        }
+        }
+        </tbody>
+    </table>
+</div>
+
+<!-- Create Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create new savings agreement</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createForm">
+                    <div class="mb-3">
+                        <label for="createName" class="form-label">Name</label>
+                        <input type="text" id="createName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="createAmount" class="form-label">Amount</label>
+                        <input type="number" id="createAmount" class="form-control" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="createSaving()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Goal Modal -->
+<div class="modal fade" id="createGoalModal" tabindex="-1" aria-labelledby="createGoalModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createGoalModalLabel">Create a new savingsgoal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createGoalForm">
+                    <div class="mb-3">
+                        <label for="goalType" class="form-label">Måltype</label>
+                        <select id="goalType" class="form-control" required>
+                            <option value="">Target type</option>
+                            <option>Buffer</option>
+                            <option>Travel</option>
+                            <option>Pension</option>
+                            <option>Housing</option>
+                            <option>Vehicle</option>
+                            <option>Adventures</option>
+                            <option>Family</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="targetAmount" class="form-label">Target amount</label>
+                        <input type="number" id="targetAmount" class="form-control" step="0.01" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="targetDate" class="form-label">Target savings</label>
+                        <input type="date" id="targetDate" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="savingId" class="form-label">Link to savingsagreement</label>
+                        <select id="savingId" class="form-control" required>
+                            <option value="">Choose a savings agreement</option>
+                            @foreach (var saving in Model.Savings)
+                            {
+                            <option value="@saving.Id">@saving.Expense</option>
+                            }
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="createGoal()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="savingId" />
+                <div class="mb-3">
+                    <label for="navn" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="navn" />
+                </div>
+                <div class="mb-3">
+                    <label for="belop" class="form-label">Amount</label>
+                    <input type="number" class="form-control" id="belop" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="saveDetails()">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the savings agreement?: <strong id="deleteSavingName"></strong>?</p>
+                <input type="hidden" id="deleteSavingId" />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" onclick="deleteSaving()">Yes, delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function showCreateModal() {
+        $('#createModal').modal('show');
+    }
+
+    function createSaving() {
+        const name = $('#createName').val();
+        const amount = parseFloat($('#createAmount').val());
+
+        if (!name || isNaN(amount)) {
+            alert("Vennligst fyll ut alle feltene riktig.");
+            return;
+        }
+
+        $.ajax({
+            url: '/Sparing/Create',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ Expense: name, CostOfExpense: amount }),
+            success: function () {
+                $('#createModal').modal('hide');
+                location.reload();
+            },
+            error: function () {
+                alert("Kunne ikke opprette ny sparing.");
+            }
+        });
+    }
+
+    function showCreateGoalModal() {
+        $('#createGoalModal').modal('show');
+    }
+
+    function createGoal() {
+        const goalData = {
+            GoalType: $('#goalType').val(),
+            TargetAmount: parseFloat($('#targetAmount').val()),
+            TargetDate: $('#targetDate').val(),
+            SavingId: $('#savingId').val()
+        };
+
+        if (!goalData.GoalType || isNaN(goalData.TargetAmount) || !goalData.TargetDate || !goalData.SavingId) {
+            alert("Vennligst fyll ut alle feltene riktig.");
+            return;
+        }
+
+        $.ajax({
+            url: '/Sparing/CreateGoal',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(goalData),
+            success: function () {
+                $('#createGoalModal').modal('hide');
+                location.reload();
+            },
+            error: function () {
+                alert("Kunne ikke opprette sparemål.");
+            }
+        });
+    }
+
+    function showDetails(id) {
+        $.ajax({
+            url: `/Sparing/Details/${id}`,
+            type: 'GET',
+            success: function (result) {
+                $('#savingId').val(result.id);
+                $('#navn').val(result.navn);
+                $('#belop').val(result.belop);
+                $('#detailsModal').modal('show');
+            },
+            error: function () {
+                alert("Kunne ikke hente detaljer.");
+            }
+        });
+    }
+
+    function saveDetails() {
+        const updatedDetails = {
+            Id: $('#savingId').val(),
+            Expense: $('#navn').val(),
+            CostOfExpense: parseFloat($('#belop').val())
+        };
+
+        $.ajax({
+            url: '/Sparing/Edit',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(updatedDetails),
+            success: function () {
+                $('#detailsModal').modal('hide');
+                location.reload();
+            },
+            error: function () {
+                alert("Kunne ikke lagre endringer.");
+            }
+        });
+    }
+
+    function showDeleteModal(id, name) {
+        $('#deleteSavingName').text(name);
+        $('#deleteSavingId').val(id);
+        $('#deleteModal').modal('show');
+    }
+
+    function deleteSaving() {
+        const id = $('#deleteSavingId').val();
+
+        $.ajax({
+            url: `/Sparing/DeleteConfirmed`,
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(id),
+            success: function () {
+                $('#deleteModal').modal('hide');
+                location.reload();
+            },
+            error: function () {
+                alert("Kunne ikke slette sparingsavtale.");
+            }
+        });
+    }
+</script>
+</body>
+</html>
